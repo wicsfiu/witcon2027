@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
-import akamaiLogo from "../../assets/logos/akamai.png";
-import googleLogo from "../../assets/logos/Google.png";
-import microsoftLogo from "../../assets/logos/Microsoft.png";
-import ukgLogo from "../../assets/logos/UKG.png";
-import fordLogo from "../../assets/logos/Ford.png";
-import assLogo from "../../assets/logos/Ass.png";
-import bnyLogo from "../../assets/logos/BNY.svg";
-import chevronLogo from "../../assets/logos/Chevron.png";
-import datadogLogo from "../../assets/logos/Datadog.png";
-import pfizerLogo from "../../assets/logos/pfizer.png";
-import truistLogo from "../../assets/logos/Truist.png";
+import akamaiLogo from "../../assets/logos/akamai_pad.svg";
+import googleLogo from "../../assets/logos/google_pad.svg";
+import microsoftLogo from "../../assets/logos/microsoft_pad.svg";
+import ukgLogo from "../../assets/logos/UKG_pad.svg";
+import fordLogo from "../../assets/logos/ford_pad.svg";
+import assLogo from "../../assets/logos/ass_pad.svg";
+import bnyLogo from "../../assets/logos/BNY_pad.svg";
+import chevronLogo from "../../assets/logos/chevron_pad.svg";
+import datadogLogo from "../../assets/logos/datadog_pad.svg";
+import pfizerLogo from "../../assets/logos/pfizer_pad.svg";
+import truistLogo from "../../assets/logos/truist_pad.svg";
 
 import lilyPad1 from "../../assets/stickers/Highest_Priority_LilyPad.png";
 import lilyPad2 from "../../assets/stickers/Second_Priority_LilyPad.png";
@@ -24,47 +24,92 @@ interface Sponsor {
   name: string;
   logo: string;
   priority: 1 | 2 | 3;
-  /** Optional custom size classes to fine-tune specific logos */
+  /** Optional custom size/offset classes to fine-tune specific logos */
   logoClass?: string;
+  /** Set true when the logo asset already includes its own lily pad */
+  combinedPad?: boolean;
 }
+
+const FULL_PAD_CLASS = "h-full w-full select-none object-contain";
 
 const sponsors: Sponsor[] = [
   {
     name: "Akamai",
     logo: akamaiLogo,
     priority: 1,
-    logoClass: "max-h-14 max-w-24 sm:max-h-16 sm:max-w-28 md:max-h-18 md:max-w-30",
+    combinedPad: true,
+    logoClass: FULL_PAD_CLASS,
   },
   {
     name: "Assurant",
     logo: assLogo,
     priority: 1,
-    logoClass: "max-h-9 max-w-14 sm:max-h-10 sm:max-w-16 md:max-h-11 md:max-w-18",
+    combinedPad: true,
+    logoClass: "h-[82%] w-[82%] select-none object-contain",
   },
-  { name: "BNY", logo: bnyLogo, priority: 2 },
+  {
+    name: "BNY",
+    logo: bnyLogo,
+    priority: 2,
+    combinedPad: true,
+    logoClass: FULL_PAD_CLASS,
+  },
   {
     name: "Chevron",
     logo: chevronLogo,
     priority: 1,
-    logoClass: "max-h-9 max-w-14 sm:max-h-10 sm:max-w-16 md:max-h-11 md:max-w-18",
+    combinedPad: true,
+    logoClass: "h-[82%] w-[82%] select-none object-contain",
   },
   {
     name: "Datadog",
     logo: datadogLogo,
     priority: 2,
-    logoClass: "max-h-8 max-w-12 sm:max-h-9 sm:max-w-14 md:max-h-10 md:max-w-16",
+    combinedPad: true,
+    logoClass: "h-[80%] w-[80%] select-none object-contain",
   },
   {
     name: "Ford",
     logo: fordLogo,
     priority: 1,
-    logoClass: "max-h-14 max-w-24 sm:max-h-16 sm:max-w-28 md:max-h-18 md:max-w-30",
+    combinedPad: true,
+    logoClass: FULL_PAD_CLASS,
   },
-  { name: "Google", logo: googleLogo, priority: 3 },
-  { name: "Microsoft", logo: microsoftLogo, priority: 3 },
-  { name: "Pfizer", logo: pfizerLogo, priority: 2 },
-  { name: "Truist", logo: truistLogo, priority: 3 },
-  { name: "UKG", logo: ukgLogo, priority: 2 },
+  {
+    name: "Google",
+    logo: googleLogo,
+    priority: 3,
+    combinedPad: true,
+    logoClass: FULL_PAD_CLASS,
+  },
+  {
+    name: "Microsoft",
+    logo: microsoftLogo,
+    priority: 3,
+    combinedPad: true,
+    logoClass: FULL_PAD_CLASS,
+  },
+  {
+    name: "Pfizer",
+    logo: pfizerLogo,
+    priority: 2,
+    combinedPad: true,
+    logoClass: FULL_PAD_CLASS,
+  },
+  {
+    name: "Truist",
+    logo: truistLogo,
+    priority: 3,
+    combinedPad: true,
+    logoClass: FULL_PAD_CLASS,
+  },
+  {
+    name: "UKG",
+    logo: ukgLogo,
+    priority: 2,
+    combinedPad: true,
+    logoClass: FULL_PAD_CLASS,
+  },
 ];
 
 const lilyPads = { 1: lilyPad1, 2: lilyPad2, 3: lilyPad3 };
@@ -163,16 +208,18 @@ export default function Sponsors() {
             return (
               <li
                 key={sponsor.name}
-                className={`relative flex items-center justify-center p-4 ${
-                  padSizeByPriority[sponsor.priority]
-                } ${mobileScatter} ${desktopStagger}`}
+                className={`relative flex items-center justify-center ${
+                  sponsor.combinedPad ? "" : "p-4"
+                } ${padSizeByPriority[sponsor.priority]} ${mobileScatter} ${desktopStagger}`}
               >
-                <img
-                  src={lilyPads[sponsor.priority]}
-                  alt=""
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 h-full w-full select-none object-contain"
-                />
+                {!sponsor.combinedPad && (
+                  <img
+                    src={lilyPads[sponsor.priority]}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 h-full w-full select-none object-contain"
+                  />
+                )}
                 <img
                   src={sponsor.logo}
                   alt={sponsor.name}

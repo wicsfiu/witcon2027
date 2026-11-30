@@ -20,7 +20,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > window.innerHeight * 1000);
+      setIsScrolled(window.scrollY > 100);
     };
 
     handleScroll();
