@@ -2,12 +2,12 @@ import { Link } from 'react-router-dom';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-peach/60 bg-cream/75 px-4 py-8 text-brown backdrop-blur-lg sm:px-6 sm:py-10 lg:px-8">
-      <div className="mx-auto max-w-5xl">
-        <div className="grid grid-cols-2 gap-6 sm:gap-8 md:grid-cols-4">
-          {/* Brand spans both columns on mobile, 2 of 4 columns on desktop */}
-          <div className="col-span-2">
-            <h2 className="font-the-seasons text-xl font-bold tracking-tight text-brown sm:text-2xl">
+    <footer className="border-t border-white/20 bg-witcon-deep-forest/70 px-4 py-10 text-white font-kurale bg-[#92539D]/20 backdrop-blur-md shadow-lg sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-8 md:grid-cols-3">
+          {/* Brand */}
+          <div>
+            <h2 className="font-display text-2xl font-bold">
               WiTCON 2027
             </h2>
 

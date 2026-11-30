@@ -1,82 +1,93 @@
-import akamaiLogo from "../../assets/logos/akamai.svg";
-import googleLogo from "../../assets/logos/google.svg";
-import microsoftLogo from "../../assets/logos/microsoft.svg";
-import ukgLogo from "../../assets/logos/ukg.svg";
-import fordLogo from "../../assets/logos/ford.svg";
+import { useMemo } from "react";
 
-// Replace these with your actual pond background asset paths when ready
-// import pondAssetMobile from "../../assets/stickers/pond-mobile.svg";
-// import pondAssetDesktop from "../../assets/stickers/pond-desktop.svg";
+import akamaiLogo from "../../assets/logos/akamai.png";
+import googleLogo from "../../assets/logos/Google.png";
+import microsoftLogo from "../../assets/logos/Microsoft.png";
+import ukgLogo from "../../assets/logos/UKG.png";
+import fordLogo from "../../assets/logos/Ford.png";
+import assLogo from "../../assets/logos/Ass.png";
+import bnyLogo from "../../assets/logos/BNY.svg";
+import chevronLogo from "../../assets/logos/Chevron.png";
+import datadogLogo from "../../assets/logos/Datadog.png";
+import pfizerLogo from "../../assets/logos/pfizer.png";
+import truistLogo from "../../assets/logos/Truist.png";
+
+import lilyPad1 from "../../assets/stickers/Highest_Priority_LilyPad.png";
+import lilyPad2 from "../../assets/stickers/Second_Priority_LilyPad.png";
+import lilyPad3 from "../../assets/stickers/Third_Priority_LilyPad.png";
+
+import BG from "../../assets/Middle_backgrounds.jpeg";
 
 interface Sponsor {
-  id: number;
   name: string;
   logo: string;
+  priority: 1 | 2 | 3;
+  /** How far down the pad the logo sits (tweak per logo) */
+  logoTop: string;
+}
+
+const sponsors: Sponsor[] = [
+  { name: "Akamai",    logo: akamaiLogo,    priority: 1, logoTop: "20%" },
+  { name: "Assurant",  logo: assLogo,       priority: 1, logoTop: "25%" },
+  { name: "BNY",       logo: bnyLogo,       priority: 2, logoTop: "25%" },
+  { name: "Chevron",   logo: chevronLogo,   priority: 1, logoTop: "15%" },
+  { name: "Datadog",   logo: datadogLogo,   priority: 2, logoTop: "10%" },
+  { name: "Ford",      logo: fordLogo,      priority: 1, logoTop: "15%" },
+  { name: "Google",    logo: googleLogo,    priority: 3, logoTop: "25%" },
+  { name: "Microsoft", logo: microsoftLogo, priority: 3, logoTop: "20%" },
+  { name: "Pfizer",    logo: pfizerLogo,    priority: 2, logoTop: "25%" },
+  { name: "Truist",    logo: truistLogo,    priority: 3, logoTop: "15%" },
+  { name: "UKG",       logo: ukgLogo,       priority: 2, logoTop: "25%" },
+];
+
+const lilyPads = { 1: lilyPad1, 2: lilyPad2, 3: lilyPad3 };
+
+function shuffle<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
 
 export default function Sponsors() {
-  const sponsors: Sponsor[] = [
-    { id: 1, name: "Akamai", logo: akamaiLogo },
-    { id: 2, name: "Google", logo: googleLogo },
-    { id: 3, name: "Microsoft", logo: microsoftLogo },
-    { id: 4, name: "UKG", logo: ukgLogo },
-    { id: 5, name: "Akamai", logo: akamaiLogo },
-    { id: 6, name: "Ford", logo: fordLogo },
-    { id: 7, name: "Microsoft", logo: microsoftLogo },
-    { id: 8, name: "UKG", logo: ukgLogo },
-    { id: 9, name: "Ford", logo: fordLogo },
-    { id: 10, name: "Google", logo: googleLogo },
-  ];
+  // Shuffled once when the page loads (not on every re-render)
+  const pond = useMemo(() => shuffle(sponsors), []);
 
   return (
-    <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-6 py-16 md:px-16 md:py-24">
-      
-      {/* Section Title */}
-      <h2 className="mb-8 text-center font-emilys-candy text-4xl tracking-wide text-[color:var(--color-hot-pink)] md:mb-12 md:text-5xl">
+    <section
+      className="mx-auto flex w-full flex-col items-center py-16 md:aspect-1536/1065 md:py-24"
+      style={{ backgroundImage: `url(${BG})`, backgroundSize: "100% auto" }}
+    >
+      <h2 className="mb-8 text-center font-the-seasons text-4xl tracking-wide text-hot-pink md:mb-12 md:text-5xl">
         Past Sponsors
       </h2>
 
-      {/* Pond Container */}
-      <div className="relative flex w-full max-w-5xl flex-col items-center justify-center p-6 sm:p-10 md:p-14">
-        
-        {/* Placeholder / Background Pond Asset Layer */}
-        {/* Uncomment once your SVG is ready:
-        <img 
-          src={pondAssetMobile} 
-          alt="" 
-          className="block md:hidden absolute inset-0 w-full h-full object-contain pointer-events-none select-none" 
-        />
-        <img 
-          src={pondAssetDesktop} 
-          alt="" 
-          className="hidden md:block absolute inset-0 w-full h-full object-contain pointer-events-none select-none" 
-        />
-        */}
-
-        {/* Lily Pads (2x5 on Mobile, 5x2 on Desktop) */}
-        <div className="relative z-10 grid w-full max-w-2xl grid-cols-2 gap-x-8 gap-y-10 md:max-w-5xl md:grid-cols-5 md:gap-x-6 md:gap-y-14">
-          {sponsors.map((sponsor, index) => (
-            <div
-              key={sponsor.id}
-              className={`flex flex-col items-center justify-center text-center ${
-                index % 2 === 1
-                  ? "translate-y-4 md:translate-y-6"
-                  : "-translate-y-2 md:translate-y-0"
-              }`}
-            >
-              {/* Lily Pad Circle / Sponsor Node */}
-              <div className="flex h-24 w-24 items-center justify-center rounded-full bg-white p-4 shadow-md transition hover:scale-105 sm:h-28 sm:w-28 md:h-28 md:w-28 lg:h-32 lg:w-32">
-                <img
-                  src={sponsor.logo}
-                  alt={sponsor.name}
-                  className="max-h-full max-w-full object-contain"
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-
-      </div>
+      <ul className="flex max-w-[52rem] flex-wrap justify-center gap-6 px-6 md:gap-x-10 md:gap-y-8">
+        {pond.map((sponsor, i) => (
+          <li
+            key={sponsor.name}
+            // Every other pad sits a little lower so it feels like a pond
+            className={`relative h-36 w-36 sm:h-40 sm:w-40 md:h-44 md:w-44 ${
+              i % 2 === 1 ? "translate-y-3 md:translate-y-5" : ""
+            }`}
+          >
+            <img
+              src={lilyPads[sponsor.priority]}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full select-none"
+            />
+            <img
+              src={sponsor.logo}
+              alt={sponsor.name}
+              className="absolute left-1/2 h-25 w-25 -translate-x-1/2 object-contain"
+              style={{ top: sponsor.logoTop }}
+            />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

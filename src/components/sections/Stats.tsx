@@ -1,65 +1,53 @@
-// Replace with your final illustrated frame + colibri asset path once ready
-// import statsFrame from "../../assets/stickers/statsFrame.svg";
+import landingBackground from "../../assets/Middle_backgrounds.jpeg";
+import stats from "../../assets/Stats.png";
 
 export default function Stats() {
-  const topStats = [
+  const otherStats = [
     { value: "500+", label: "Attendees" },
     { value: "700+", label: "Resumes submitted" },
+    {value: "14", label: "Florida institutions represented"},
     { value: "913", label: "Registrations" },
   ];
 
   return (
-    <section className="mx-auto flex w-full max-w-4xl flex-col items-center px-6 py-16 md:px-12 md:py-24">
-      {/* Desktop Heading (Hidden on Mobile) */}
-      <h2 className="mb-6 hidden text-center font-emilys-candy text-3xl text-[color:var(--color-hot-pink)] md:block lg:text-4xl">
+    <section
+      className="mx-auto flex w-full flex-col items-center py-16 pb-6 md:py-24 md:pb-12 aspect-9/16 md:aspect-1530/500 -mt-15 -mb-15"
+      style={{ backgroundImage: `url(${landingBackground})`, backgroundSize: "cover", backgroundPosition: "center" }}
+    >
+      <h2 className="mb-6 hidden text-center font-the-seasons text-4xl text-hot-pink md:block lg:text-6xl">
         Statistics
       </h2>
 
-      {/* Wrapper for your future Colibri + Frame Asset */}
       <div className="relative flex w-full max-w-2xl flex-col items-center">
-        {/* Future Asset Layer */}
-        {/* <img src={statsFrame} alt="" aria-hidden="true" className="w-full h-auto pointer-events-none select-none" /> */}
-
-        {/* Main Inner Stats Container */}
         <div className="w-full px-6 py-8 sm:px-12 md:px-16 md:py-12">
-          
-          {/* Top Half: Stacked Stats */}
-          <div className="flex flex-col items-center space-y-3 text-center sm:space-y-4 md:items-start md:text-left">
-            {topStats.map((stat) => (
+
+          {/* Top row: 70% (left) + image (right) */}
+          <div className="grid grid-cols-2 items-center gap-6 md:gap-5 -mt-5">
+            <p className="font-arima text-sm leading-snug tracking-wide text-yellow sm:text-base md:text-lg text-center">
+              <span className="block font-semibold text-3xl md:text-5xl">70%</span>
+              Women attendees
+            </p>
+
+            <img
+              src={stats}
+              alt="Pie chart: 70% of attendees are women"
+              className="w-32 md:w-44 justify-self-center h-auto pointer-events-none select-none"
+            />
+          </div>
+
+          {/* Remaining stats */}
+          <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 sm:mt-10 md:mt-12 md:gap-x-10">
+            {otherStats.map((stat) => (
               <p
                 key={stat.label}
-                className="font-arima text-sm tracking-wide text-[color:var(--color-dark-green)] sm:text-base md:text-lg"
+                className=" text-center font-arima text-sm leading-snug tracking-wide text-[#013D32] sm:text-base md:text-lg"
               >
-                <span className="mr-2 font-semibold">{stat.value}</span>
-                <span>{stat.label}</span>
+                <span className="block font-semibold">{stat.value}</span>
+                {stat.label}
               </p>
             ))}
           </div>
 
-          {/* Bottom Half: 2-Column Stats */}
-          <div className="mt-8 grid grid-cols-2 items-center gap-6 text-center sm:mt-10 md:mt-12 md:gap-10">
-            
-            {/* Bottom Left: 70% Women Attendees */}
-            <div>
-              <p className="font-arima text-sm leading-snug tracking-wide text-[color:var(--color-dark-green)] sm:text-base md:text-lg">
-                <span className="block font-semibold">70%</span>
-                Women
-                <br />
-                attendees
-              </p>
-            </div>
-
-            {/* Bottom Right: 14 Florida Institutions */}
-            <div>
-              <p className="font-arima text-sm leading-snug tracking-wide text-[color:var(--color-dark-green)] sm:text-base md:text-lg">
-                <span className="block font-semibold">14</span>
-                Florida Institutions
-                <br />
-                represented
-              </p>
-            </div>
-
-          </div>
         </div>
       </div>
     </section>

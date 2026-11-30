@@ -50,10 +50,10 @@ export default function Navbar() {
     : publicLinks;
 
   const linkClass =
-    'inline-flex items-center justify-center rounded-full px-4 py-2 font-arima text-xs font-semibold leading-5 text-witcon-deep-forest transition-colors hover:bg-witcon-sage/30 hover:text-witcon-pink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-witcon-forest sm:text-sm';
+    'inline-flex items-center justify-center rounded-full px-4 py-2 text-[1.0002rem] font-kurale font-bold leading-5 text-white transition-colors hover:scale-105 hover:text-medium-pink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-witcon-forest';
 
   const mobileLinkClass =
-    'flex w-full items-center rounded-xl px-4 py-3 text-left font-arima text-xs font-semibold leading-5 text-witcon-deep-forest transition-colors hover:bg-witcon-sage/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-witcon-forest sm:text-sm';
+    'flex w-full items-center rounded-xl px-4 py-3 text-left text-sm font-semibold leading-5 text-white transition-colors hover:bg-witcon-sage/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-witcon-forest';
 
   function closeMenu() {
     setIsOpen(false);
@@ -74,22 +74,24 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/20 bg-purple/25 backdrop-blur-lg">
+    <header className="sticky top-0 z-50 border-b border-white/20 bg-[#92539D]/30 backdrop-blur-lg">
       <nav
-        className="mx-auto flex min-h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex min-h-16 max-w-7xl items-center justify-between px-6 md:px-3 lg:px-4"
         aria-label="Main navigation"
       >
         <Link
           to="/"
           onClick={closeMenu}
-          className="rounded-md font-the-seasons text-xl font-bold text-witcon-deep-forest transition-colors hover:text-witcon-pink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-witcon-forest sm:text-2xl"
+          className='-ml-8'
         >
           <img
             src={witcon27Logo}
             alt="WiTCON 2027 Logo"
             className="h-20 w-25"
           />
-          <span className="sr-only"> Home</span>
+          <span className="sr-only"> 
+            Home
+          </span>
         </Link>
 
         {/* Desktop navigation */}

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import BG from "../../assets/final_background.jpeg";
 
 interface FAQ {
   question: string;
@@ -51,74 +52,82 @@ export default function Faq() {
   };
 
   return (
-    <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:py-24">
+    <section className="mx-auto px-6 py-16 sm:px-6 lg:py-24 md:aspect-1536/1069"
+    style={{
+      backgroundImage: `url(${BG})`,
+      backgroundSize: '100% auto',
+    }}>
       {/* Section heading */}
-      <div className="mb-10 text-center">
-        <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-witcon-pink">
-          Have questions?
-        </p>
+      <div className="mx-auto max-w-3xl p-6">
+        <div className="mb-10 text-center">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-witcon-pink">
+            Have questions?
+          </p>
 
-        <h2 className="font-display text-4xl font-bold text-witcon-deep-forest sm:text-5xl">
-          FAQ
-        </h2>
+          <h2 className="font-display text-4xl font-bold text-witcon-deep-forest sm:text-5xl">
+            FAQ
+          </h2>
 
-        <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-witcon-deep-forest/70 sm:text-lg">
-          Find answers to some of the most common questions about WiTCON.
-        </p>
-      </div>
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-witcon-deep-forest/70 sm:text-lg">
+            Find answers to some of the most common questions about WiTCON 2027.
+          </p>
+        </div>
 
-      {/* FAQ list */}
-      <div className="space-y-4">
-        {faqs.map((faq, index) => {
-          const isOpen = openIndex === index;
+        {/* FAQ list */}
+        <div className="space-y-4 px-6 -mt-2">
+          {faqs.map((faq, index) => {
+            const isOpen = openIndex === index;
 
-          return (
-            <div
-              key={faq.question}
-              className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
-                isOpen
-                  ? "border-witcon-pink bg-witcon-pink/10 shadow-sm"
-                  : "border-witcon-deep-forest/10 bg-witcon-cream hover:border-witcon-pink/40 hover:bg-witcon-sage/10"
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => toggleFAQ(index)}
-                className="flex w-full items-center justify-between gap-6 px-5 py-5 text-left sm:px-6"
-                aria-expanded={isOpen}
-              >
-                <span className="font-display text-base font-semibold text-witcon-deep-forest sm:text-lg">
-                  {faq.question}
-                </span>
-
-                <span
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xl font-medium transition-transform duration-300 ${
-                    isOpen
-                      ? "bg-witcon-pink text-white"
-                      : "bg-witcon-sage/30 text-witcon-deep-forest"
-                  }`}
-                  aria-hidden="true"
-                >
-                  {isOpen ? "−" : "+"}
-                </span>
-              </button>
-
-              <div
-                className={`grid transition-all duration-300 ${
+            return (
+                <div
+                key={faq.question}
+                className={`overflow-hidden rounded-2xl border-dark-green bg-cream/55 transition-all duration-300 hover:scale-101 ${
                   isOpen
-                    ? "grid-rows-[1fr] opacity-100"
-                    : "grid-rows-[0fr] opacity-0"
+                    ? "border-deep-green bg-pink/90"
+                    : "border-witcon-deep-forest/10 bg-witcon-cream hover:border-witcon-pink/40 hover:bg-witcon-sage/10"
                 }`}
               >
-                <div className="overflow-hidden">
-                  <p className="px-5 pb-5 text-sm leading-7 text-witcon-deep-forest/75 sm:px-6 sm:text-base">
-                    {faq.answer}
-                  </p>
+                <button
+                  type="button"
+                  onClick={() => toggleFAQ(index)}
+                  className="flex w-full items-center justify-between gap-6 px-5 py-5 text-left sm:px-6 border-dark-green/30 cursor-pointer"
+                  aria-expanded={isOpen}
+                >
+                  <span className="font-display text-base font-semibold  sm:text-lg">
+                    {faq.question}
+                  </span>
+
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xl font-medium transition-transform duration-300 ${
+                      isOpen
+                        ? "bg-witcon-pink text-white"
+                        : "bg-witcon-sage/30 text-witcon-deep-forest"
+                    }`}
+                    aria-hidden="true"
+                  >
+                    {isOpen ? "−" : "+"}
+                  </span>
+                </button>
+
+                <div
+                  className={`grid transition-all duration-300 ${
+                    isOpen
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-5 pb-5 text-sm leading-7 text-witcon-deep-forest/75 sm:px-6 sm:text-base">
+                      {faq.answer}
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
+            
+            
           );
         })}
+      </div>
       </div>
     </section>
   );

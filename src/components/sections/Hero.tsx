@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import witconLogo from '../../assets/stickers/witcon27.svg';
-import landingBackground from '../../assets/Landing_Page_Background.webp';
+import landingBackground from '../../assets/Landing_Page_Background.png';
 import landingMobileBackground from '../../assets/Landing_Page_Mobile.png';
 
 export default function Hero() {
@@ -15,15 +15,15 @@ export default function Hero() {
       className="@container relative flex w-full aspect-9/16 md:aspect-1536/933 flex-col items-center justify-start overflow-hidden bg-cover bg-bottom bg-[image:var(--bg-mobile)] md:bg-[image:var(--bg-desktop)] px-6 pt-12 text-center md:px-14 md:pt-0 lg:px-24"
       style={heroStyles}
     >
-      <div className="relative z-10 max-w-2xl font-arima text-xs tracking-wide text-white md:text-inherit md:absolute md:left-[8%] md:top-[18%] md:w-[27%] md:max-w-none md:text-center md:text-[clamp(0.7rem,1cqw,1.2rem)]">
+      <div className="relative z-10 max-w-2xl font-arima text-sm tracking-wide text-white md:text-inherit md:absolute md:left-[8%] md:top-[17%] md:w-[27%] md:max-w-none md:text-center md:text-[clamp(0.7rem,0/8cqw,1.2rem)]">
         <p className="font-the-seasons font-bold leading-tight">
-          Women in Computer Science at FIU
+          -Women in Technology Conference-
         </p>
 
         <img
           src={witconLogo}
           alt="WiTCON 2027"
-          className="mx-auto my-2 w-58 md:my-[0.75cqw] md:w-[75%]"
+          className="mx-auto my-2 w-58 md:my-[0.75cqw] md:w-[65%]"
         />
 
         <p className="leading-snug md:leading-tight font-arima font-bold">
