@@ -12,10 +12,21 @@ const publicLinks = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [hasProfile, setHasProfile] = useState(false);
   const [logoutError, setLogoutError] = useState('');
   const { session, loading } = useAuth();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > window.innerHeight * 1000);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -50,10 +61,10 @@ export default function Navbar() {
     : publicLinks;
 
   const linkClass =
-    'inline-flex items-center justify-center rounded-full px-4 py-2 text-[1.0002rem] font-kurale font-bold leading-5 text-white transition-colors hover:scale-105 hover:text-medium-pink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-witcon-forest';
+    'inline-flex items-center justify-center rounded-full px-4 py-2 text-[1.0002rem] font-kurale font-bold leading-5 text-white transition-colors hover:scale-105 hover:text-medium-pink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60';
 
   const mobileLinkClass =
-    'flex w-full items-center rounded-xl px-4 py-3 text-left text-sm font-semibold leading-5 text-white transition-colors hover:bg-witcon-sage/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-witcon-forest';
+    'flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left font-kurale text-base font-bold tracking-wide text-white transition-all hover:bg-white/15 hover:text-medium-pink active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60';
 
   function closeMenu() {
     setIsOpen(false);
@@ -74,7 +85,13 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/20 bg-[#92539D]/30 backdrop-blur-lg">
+    <header
+      className={`sticky top-0 z-50 border-b transition-all duration-300 ${
+        isScrolled && !isOpen
+          ? 'border-white/15 bg-[#170922]/35 shadow-lg backdrop-blur-lg'
+          : 'border-white/10 bg-[#170922]'
+      }`}
+    >
       <nav
         className="mx-auto flex min-h-16 max-w-7xl items-center justify-between px-6 md:px-3 lg:px-4"
         aria-label="Main navigation"
@@ -82,16 +99,14 @@ export default function Navbar() {
         <Link
           to="/"
           onClick={closeMenu}
-          className='-ml-8'
+          className="ml-2 shrink-0 md:ml-6"
         >
           <img
             src={witcon27Logo}
             alt="WiTCON 2027 Logo"
             className="h-20 w-25"
           />
-          <span className="sr-only"> 
-            Home
-          </span>
+          <span className="sr-only">Home</span>
         </Link>
 
         {/* Desktop navigation */}
@@ -118,28 +133,45 @@ export default function Navbar() {
             ))}
         </div>
 
-        {/* Mobile menu toggle */}
+        {/* Mobile hamburger button */}
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl font-arima text-witcon-deep-forest transition-colors hover:bg-witcon-sage/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-witcon-forest md:hidden"
           onClick={() => setIsOpen((current) => !current)}
           aria-expanded={isOpen}
           aria-controls="mobile-navigation"
           aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white shadow-sm backdrop-blur-md transition-all hover:bg-white/20 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 md:hidden"
         >
-          <span className="text-2xl leading-none" aria-hidden="true">
-            {isOpen ? '×' : '☰'}
+          <span className="sr-only">
+            {isOpen ? 'Close menu' : 'Open menu'}
           </span>
+          <div className="relative flex h-5 w-5 flex-col items-center justify-center">
+            <span
+              className={`block h-0.5 w-5 rounded-full bg-current transition-all duration-300 ease-out ${
+                isOpen ? 'translate-y-0.5 rotate-45' : '-translate-y-1.5'
+              }`}
+            />
+            <span
+              className={`block h-0.5 w-5 rounded-full bg-current transition-all duration-200 ease-out ${
+                isOpen ? 'opacity-0' : 'opacity-100'
+              }`}
+            />
+            <span
+              className={`block h-0.5 w-5 rounded-full bg-current transition-all duration-300 ease-out ${
+                isOpen ? '-translate-y-0.5 -rotate-45' : 'translate-y-1.5'
+              }`}
+            />
+          </div>
         </button>
       </nav>
 
-      {/* Mobile navigation */}
+      {/* Mobile navigation dropdown */}
       {isOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-white/20 bg-purple/30 px-4 py-4 backdrop-blur-lg md:hidden"
+          className="border-t border-white/15 bg-[#170922]/95 px-5 pt-3 pb-5 shadow-xl backdrop-blur-xl md:hidden"
         >
-          <div className="mx-auto flex max-w-7xl flex-col gap-1">
+          <div className="mx-auto flex max-w-7xl flex-col gap-1.5">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
@@ -150,6 +182,8 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
+
+            <div className="my-1 border-t border-white/15" />
 
             {!loading &&
               (session ? (
@@ -163,15 +197,18 @@ export default function Navbar() {
               ) : (
                 <Link
                   to="/login"
-                  className={mobileLinkClass}
                   onClick={closeMenu}
+                  className="mt-1 flex w-full items-center justify-center rounded-full bg-pink px-5 py-2.5 text-center font-kurale text-base font-bold tracking-wide text-white shadow-md transition hover:bg-hot-pink active:scale-[0.99]"
                 >
-                  Log in
+                  Register
                 </Link>
               ))}
 
             {logoutError && (
-              <p role="alert" className="px-4 py-2 font-arima text-xs text-witcon-terracotta sm:text-sm">
+              <p
+                role="alert"
+                className="px-4 py-2 font-arima text-xs text-red-200 sm:text-sm"
+              >
                 {logoutError}
               </p>
             )}
@@ -182,7 +219,7 @@ export default function Navbar() {
       {logoutError && !isOpen && (
         <p
           role="alert"
-          className="border-t border-witcon-deep-forest/10 px-4 py-2 text-center font-arima text-xs text-witcon-terracotta sm:text-sm"
+          className="border-t border-white/15 px-4 py-2 text-center font-arima text-xs text-red-200 sm:text-sm"
         >
           {logoutError}
         </p>

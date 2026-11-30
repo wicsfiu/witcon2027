@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import BG from "../../assets/final_background.jpeg";
+import bottomBackgroundMobile from "../../assets/bottom_background_mobile.webp";
 
 interface FAQ {
   question: string;
@@ -44,64 +45,84 @@ const faqs: FAQ[] = [
   },
 ];
 
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth >= 768 : true
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 768px)");
+    const handleChange = () => setIsDesktop(mediaQuery.matches);
+    handleChange();
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
+
+  return isDesktop;
+}
+
 export default function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const isDesktop = useIsDesktop();
+  const activeBg = isDesktop ? BG : bottomBackgroundMobile;
+
+  const sectionStyle: CSSProperties = {
+    backgroundImage: `url("${activeBg}")`,
+    backgroundSize: isDesktop ? "100% auto" : "cover",
+    backgroundPosition: isDesktop ? "center" : "bottom center",
+    backgroundRepeat: "no-repeat",
+  };
 
   const toggleFAQ = (index: number) => {
     setOpenIndex((current) => (current === index ? null : index));
   };
 
   return (
-    <section className="mx-auto px-6 py-16 sm:px-6 lg:py-24 md:aspect-1536/1069"
-    style={{
-      backgroundImage: `url(${BG})`,
-      backgroundSize: '100% auto',
-    }}>
+    <section
+      className="mx-auto px-3 py-12 sm:px-6 lg:py-24 md:aspect-1536/1069"
+      style={sectionStyle}
+    >
       {/* Section heading */}
-      <div className="mx-auto max-w-3xl p-6">
-        <div className="mb-10 text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-witcon-pink">
-            Have questions?
-          </p>
-
-          <h2 className="font-display text-4xl font-bold text-witcon-deep-forest sm:text-5xl">
+      <div className="mx-auto max-w-4xl px-3 py-4 sm:p-6">
+        <div className="mb-8 text-center">
+          <h2 className="font-the-seasons text-3xl font-bold text-burgundy sm:text-5xl">
             FAQ
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-witcon-deep-forest/70 sm:text-lg">
+          <p className="mx-auto mt-3 max-w-2xl font-arima text-sm leading-snug text-[#013D32] sm:text-base">
             Find answers to some of the most common questions about WiTCON 2027.
           </p>
         </div>
 
         {/* FAQ list */}
-        <div className="space-y-4 px-6 -mt-2">
+        <div className="space-y-3 sm:space-y-4 sm:px-4">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
 
             return (
-                <div
+              <div
                 key={faq.question}
-                className={`overflow-hidden rounded-2xl border-dark-green bg-cream/55 transition-all duration-300 hover:scale-101 ${
+                className={`overflow-hidden rounded-2xl border backdrop-blur-xs transition-all duration-300 ${
                   isOpen
-                    ? "border-deep-green bg-pink/90"
-                    : "border-witcon-deep-forest/10 bg-witcon-cream hover:border-witcon-pink/40 hover:bg-witcon-sage/10"
+                    ? "border-burgundy bg-cream/95 shadow-sm"
+                    : "border-dark-green/30 bg-cream/55 hover:border-pink hover:bg-cream/85"
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => toggleFAQ(index)}
-                  className="flex w-full items-center justify-between gap-6 px-5 py-5 text-left sm:px-6 border-dark-green/30 cursor-pointer"
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-4 text-left sm:gap-6 sm:px-6 sm:py-5"
                   aria-expanded={isOpen}
                 >
-                  <span className="font-display text-base font-semibold  sm:text-lg">
+                  <span className="font-arima text-sm font-bold leading-snug text-burgundy sm:text-base">
                     {faq.question}
                   </span>
 
                   <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xl font-medium transition-transform duration-300 ${
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-arima text-lg font-bold transition-transform duration-300 sm:h-8 sm:w-8 ${
                       isOpen
-                        ? "bg-witcon-pink text-white"
-                        : "bg-witcon-sage/30 text-witcon-deep-forest"
+                        ? "bg-burgundy text-cream"
+                        : "bg-pink/20 text-burgundy"
                     }`}
                     aria-hidden="true"
                   >
@@ -117,17 +138,15 @@ export default function Faq() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-5 pb-5 text-sm leading-7 text-witcon-deep-forest/75 sm:px-6 sm:text-base">
+                    <p className="px-4 pb-4 font-arima text-xs leading-5 text-[#013D32] sm:px-6 sm:pb-5 sm:text-sm sm:leading-6">
                       {faq.answer}
                     </p>
                   </div>
                 </div>
               </div>
-            
-            
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

@@ -1,53 +1,73 @@
-import landingBackground from "../../assets/Middle_backgrounds.jpeg";
-import stats from "../../assets/Stats.png";
+import type { CSSProperties } from "react";
+import mobileBaseBg from "../../assets/background_mobile.webp";
+import pieChartImg from "../../assets/Stats.png";
 
 export default function Stats() {
   const otherStats = [
     { value: "500+", label: "Attendees" },
-    { value: "700+", label: "Resumes submitted" },
-    {value: "14", label: "Florida institutions represented"},
+    { value: "700+", label: "Resumes Submitted" },
+    { value: "14", label: "Florida Institutions Represented" },
     { value: "913", label: "Registrations" },
   ];
 
+  const sectionStyles = {
+    "--bg-mobile": `url(${mobileBaseBg})`,
+  } as CSSProperties;
+
   return (
     <section
-      className="mx-auto flex w-full flex-col items-center py-16 pb-6 md:py-24 md:pb-12 aspect-9/16 md:aspect-1530/500 -mt-15 -mb-15"
-      style={{ backgroundImage: `url(${landingBackground})`, backgroundSize: "cover", backgroundPosition: "center" }}
+      style={sectionStyles}
+      className="mx-auto w-full bg-[image:var(--bg-mobile)] bg-cover bg-top bg-no-repeat py-14 md:bg-none md:bg-transparent md:py-24"
     >
-      <h2 className="mb-6 hidden text-center font-the-seasons text-4xl text-hot-pink md:block lg:text-6xl">
-        Statistics
-      </h2>
+      <div className="mx-auto max-w-6xl px-6 md:px-12">
+        {/* Heading in Burgundy */}
+        <h2 className="mb-10 text-center font-the-seasons text-3xl text-burgundy md:mb-14 md:text-5xl lg:text-6xl">
+          Statistics
+        </h2>
 
-      <div className="relative flex w-full max-w-2xl flex-col items-center">
-        <div className="w-full px-6 py-8 sm:px-12 md:px-16 md:py-12">
-
-          {/* Top row: 70% (left) + image (right) */}
-          <div className="grid grid-cols-2 items-center gap-6 md:gap-5 -mt-5">
-            <p className="font-arima text-sm leading-snug tracking-wide text-yellow sm:text-base md:text-lg text-center">
-              <span className="block font-semibold text-3xl md:text-5xl">70%</span>
-              Women attendees
-            </p>
-
+        {/* Main Content: Stacked on mobile, side-by-side on desktop */}
+        <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-12 md:gap-10">
+          {/* Left / Top: 70% Women Attendees + Pie Chart */}
+          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6 md:col-span-5 md:flex-col md:gap-5">
             <img
-              src={stats}
-              alt="Pie chart: 70% of attendees are women"
-              className="w-32 md:w-44 justify-self-center h-auto pointer-events-none select-none"
+              src={pieChartImg}
+              alt="Pie chart showing 70% women attendees"
+              className="pointer-events-none h-auto w-32 select-none sm:w-36 md:w-44"
             />
+
+            <p className="text-center font-arima leading-snug tracking-wide text-[#013D32]">
+              <span className="block text-4xl font-bold md:text-5xl">70%</span>
+              <span className="text-base font-medium sm:text-lg md:text-xl">
+                Women attendees
+              </span>
+            </p>
           </div>
 
-          {/* Remaining stats */}
-          <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 sm:mt-10 md:mt-12 md:gap-x-10">
-            {otherStats.map((stat) => (
-              <p
-                key={stat.label}
-                className=" text-center font-arima text-sm leading-snug tracking-wide text-[#013D32] sm:text-base md:text-lg"
-              >
-                <span className="block font-semibold">{stat.value}</span>
-                {stat.label}
-              </p>
-            ))}
-          </div>
+          {/* Right / Bottom: 4 Stats in a clean 2x2 text grid */}
+          <div className="mx-auto w-full max-w-xl md:col-span-7">
+            <div className="grid grid-cols-2">
+              {otherStats.map((stat, index) => {
+                const isLeftCol = index % 2 === 0;
+                const isTopRow = index < 2;
 
+                return (
+                  <div
+                    key={stat.label}
+                    className={`flex flex-col items-center justify-center px-4 py-6 text-center sm:px-6 sm:py-8 ${
+                      isLeftCol ? "border-r border-[#013D32]/25" : ""
+                    } ${isTopRow ? "border-b border-[#013D32]/25" : ""}`}
+                  >
+                    <span className="block font-the-seasons text-4xl font-semibold text-[#013D32] sm:text-5xl md:text-6xl">
+                      {stat.value}
+                    </span>
+                    <span className="mt-1.5 font-arima text-xs leading-snug tracking-wide text-[#013D32] sm:text-sm md:text-base">
+                      {stat.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>

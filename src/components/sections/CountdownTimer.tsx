@@ -1,10 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type CSSProperties } from "react";
 import Leaf1 from "../../assets/stickers/Leaf1.png";
 import Leaf2 from "../../assets/stickers/Leaf2.png";
 import Leaf3 from "../../assets/stickers/Leaf3.png";
 import Leaf4 from "../../assets/stickers/Leaf4.png";
+import topBackgroundMobile from "../../assets/top_background_mobile.webp";
 import Header from "../text/Header";
-
 
 const TARGET_DATE = new Date("March 26, 2027 09:00:00").getTime();
 
@@ -50,40 +50,44 @@ export default function CountdownTimer() {
   ];
 
   const timer_leafs = [
-    {label: "days", img: Leaf1},
-    {label: "hours", img: Leaf2},
-    {label: "minutes", img: Leaf3},
-    {label: "seconds", img: Leaf4},
-  ]
+    { label: "days", img: Leaf1 },
+    { label: "hours", img: Leaf2 },
+    { label: "minutes", img: Leaf3 },
+    { label: "seconds", img: Leaf4 },
+  ];
+
+  const countdownStyles = {
+    "--bg-mobile": `url(${topBackgroundMobile})`,
+  } as CSSProperties;
 
   return (
-    <section className="mx-auto flex w-full flex-col items-center justify-center bg-transparent">
-      
-      <Header className=" text-center text-pink py-20">
+    <section
+      className="mx-auto flex w-full flex-col items-center justify-center bg-cover bg-top bg-no-repeat bg-[image:var(--bg-mobile)] md:bg-none md:bg-transparent"
+      style={countdownStyles}
+    >
+      <Header className="pt-20 pb-4 md:py-20 text-center text-burgundy">
         Begins In
       </Header>
-      {/* Header Text */}
 
-      {/* Grid for the 4 time units */}
-      <div className="grid w-full max-w-3xl grid-cols-4 justify-items-center gap-5 sm:gap-6 md:max-w-4xl sm:max-w-xl md:grid-cols-4 md:gap-8 pb-4">
+      <div className="grid w-full max-w-3xl grid-cols-4 justify-items-center gap-5 sm:gap-2 md:max-w-4xl sm:max-w-xl md:grid-cols-4 md:gap-8 pb-4">
         {timeUnits.map((unit, index) => (
           <div
             key={unit.label}
-            className="relative flex h-28 w-28 items-center justify-center sm:h-36 sm:w-36 md:h-40 md:w-40 lg:h-44 lg:w-44"
+            className="relative flex h-24 w-24 items-center justify-center sm:h-36 sm:w-36 md:h-40 md:w-40 lg:h-44 lg:w-44"
           >
-            
             <img
               src={timer_leafs[index].img}
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full select-none object-contain scale-150 py-5"
+              className="pointer-events-none absolute inset-0 h-full w-full scale-[1.9] md:scale-[2.1] select-none object-contain py-2.5 md:py-4"
             />
 
             <div className="relative z-10 flex flex-col items-center px-2 text-center text-cream">
-              <span className="font-emilys-candy text-2xl leading-none tracking-tight sm:text-3xl md:text-4xl">
+              <span className="font-emilys-candy text-lg leading-none tracking-tight sm:text-3xl md:text-5xl">
                 {String(unit.value).padStart(2, "0")}
               </span>
-              <span className="mt-1 font-arima text-[11px] font-medium tracking-wide capitalize sm:text-xs md:text-sm">
+
+              <span className="mt-0 font-arima text-[11px] font-medium tracking-wide capitalize sm:text-xs md:text-sm">
                 {unit.label}
               </span>
             </div>

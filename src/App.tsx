@@ -1,3 +1,4 @@
+import { useEffect, useState, type CSSProperties } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 
 import Footer from './components/layout/Footer';
@@ -14,14 +15,50 @@ import ResetPassword from './pages/ResetPassword';
 import Profile from './pages/Profile';
 import AuthCallback from './pages/AuthCallback';
 
+import witcon2027Background from './assets/witcon2027_background.jpeg';
+import mobileBackground from './assets/background_mobile.webp';
+
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(min-width: 768px)');
+    const handleChange = () => setIsDesktop(mediaQuery.matches);
+    handleChange();
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
+
+  return isDesktop;
+}
+
 function App() {
+  const isDesktop = useIsDesktop();
+  const activeBackground = isDesktop ? witcon2027Background : mobileBackground;
+
+  const bgLayerStyle: CSSProperties = {
+    backgroundImage: `url("${activeBackground}")`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'top center',
+    backgroundRepeat: 'no-repeat',
+  };
+
   return (
     <BrowserRouter>
       <AuthProvider>
-        
+        <div className="relative z-0 flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-purple">
+          {/* Continuous background layer covering the full viewport without hard cutoffs */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 -z-10 h-full w-full"
+            style={bgLayerStyle}
+          />
+
           <Navbar />
 
-          <main className="flex-1">
+          <main className="relative z-0 w-full max-w-full flex-1 bg-transparent">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/our-story" element={<OurStory />} />
@@ -43,7 +80,7 @@ function App() {
           </main>
 
           <Footer />
-
+        </div>
       </AuthProvider>
     </BrowserRouter>
   );
