@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { requestPasswordReset } from '../data/auth';
-import witcon2027Background from '../assets/witcon2027_background.webp';
+import witcon2027Background from '../assets/witcon2027_background.jpeg';
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState('');

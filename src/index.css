@@ -1,5 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Arima:wght@100..700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Arima:wght@100..700&family=Emilys+Candy&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
+@import url('https://googleapis.com');
 @import 'tailwindcss';
 @tailwind utilities;
 
@@ -39,6 +41,7 @@
   --font-the-seasons: 'The Seasons', serif;
   --font-emilys-candy: 'Emilys Candy', serif;
   --font-arima: 'Arima', sans-serif;
+  --font-kurale: 'Kurale', serif;
 }
 
 /* ========================================
@@ -53,9 +56,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: var(--color-cream);
-  color: var(--color-brown);
-  font-family: var(--font-arima);
+  background-color: #170922;
 }
 
 *,

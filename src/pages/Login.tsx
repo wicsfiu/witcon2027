@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { signIn, signInWithGoogle } from '../data/auth';
 import { hasRegistration } from '../data/registration';
 import { supabase } from '../lib/supabaseClient';
-import witcon2027Background from '../assets/witcon2027_background.webp';
+import witcon2027Background from '../assets/BG.jpeg';
 import keyboardSticker from '../assets/stickers/keyboard.svg';
 
 export default function Login() {

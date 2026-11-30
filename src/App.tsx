@@ -13,7 +13,6 @@ import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import Profile from './pages/Profile';
 import AuthCallback from './pages/AuthCallback';
-import witcon2027Background from './assets/witcon2027_background.webp';
 
 function App() {
   return (
@@ -44,6 +43,7 @@ function App() {
           </main>
 
           <Footer />
+
       </AuthProvider>
     </BrowserRouter>
   );
