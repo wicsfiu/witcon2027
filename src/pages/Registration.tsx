@@ -9,10 +9,10 @@ import {
   hasRegistration,
   uploadResume,
 } from '../data/registration.ts';
-import witcon2027Background from '../assets/BG.jpeg';
+import witcon2027Background from '../assets/BG.webp';
 import birdSticker from '../assets/stickers/bird.svg';
 import butterflySideSticker from '../assets/stickers/butterflyside.svg';
-import butterflySticker from '../assets/stickers/butterfly.png';
+import butterflySticker from '../assets/stickers/butterfly.svg';
 import froggySticker from '../assets/stickers/froggy.svg';
 import sunflowerSticker from '../assets/stickers/sunflower.svg';
 

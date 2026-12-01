@@ -1,8 +1,8 @@
 import { useState, useEffect, type CSSProperties } from "react";
-import Leaf1 from "../../assets/stickers/Leaf1.png";
-import Leaf2 from "../../assets/stickers/Leaf2.png";
-import Leaf3 from "../../assets/stickers/Leaf3.png";
-import Leaf4 from "../../assets/stickers/Leaf4.png";
+import Leaf1 from "../../assets/stickers/Leaf1.svg";
+import Leaf2 from "../../assets/stickers/Leaf2.svg";
+import Leaf3 from "../../assets/stickers/Leaf3.svg";
+import Leaf4 from "../../assets/stickers/Leaf4.svg";
 import topBackgroundMobile from "../../assets/top_background_mobile.webp";
 import Header from "../text/Header";
 

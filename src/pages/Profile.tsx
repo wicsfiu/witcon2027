@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getRegistration } from '../data/registration';
-import witcon2027Background from '../assets/BG.jpeg';
+import witcon2027Background from '../assets/BG.webp';
 import butterflySideSticker from '../assets/stickers/butterflyside.svg';
 import cellphoneSticker from '../assets/stickers/cellphone.svg';
 

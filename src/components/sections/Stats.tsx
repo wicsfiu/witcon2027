@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import mobileBaseBg from "../../assets/background_mobile.webp";
-import pieChartImg from "../../assets/Stats.png";
+import pieChartImg from "../../assets/Stats.svg";
 
 export default function Stats() {
   const otherStats = [

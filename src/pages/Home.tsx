@@ -4,7 +4,7 @@ import WhatIsWitconHome from "../components/sections/WhatIsWitconHome";
 import Stats from "../components/sections/Stats";
 import Sponsors from "../components/sections/Sponsors";
 import Faq from "../components/sections/FAQ";
-import witconBackground from '../assets/witcon_new.jpeg';
+import witconBackground from '../assets/witcon_new.webp';
 
 export default function Home() {
   return (
