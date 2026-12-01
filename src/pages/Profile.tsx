@@ -197,7 +197,7 @@ export default function Profile() {
               </h2>
 
               <div className="space-y-2">
-                <ResourceButton label="WiCS Discord" href="https://discord.gg/wicsfiu" />
+                <ResourceButton label="WiCS Discord" href="https://discord.com/invite/H6pDQz5hMY" />
                 <ResourceButton
                   label="WiCS LinkedIn"
                   href="https://www.linkedin.com/company/wicsatfiu/"
