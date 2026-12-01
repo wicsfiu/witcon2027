@@ -21,12 +21,12 @@ const faqs: FAQ[] = [
   {
     question: "When and where will WiTCON 2027 take place?",
     answer:
-      "Details about the date, location, and schedule for WiTCON 2027 will be announced soon. Stay connected with us for updates.",
+      "WiTCON 2027 will take place on March 26, 2027, at Florida International University's (FIU) Graham Center. Stay tuned for more details about the event schedule and programming.",
   },
   {
     question: "How much does it cost to attend?",
     answer:
-      "More information about registration and any associated costs for WiTCON 2027 will be announced soon.",
+      "WiTCON 2027 is completely free to attend! Simply register and submit a resume to secure your spot.",
   },
   {
     question: "What can I expect at WiTCON?",
