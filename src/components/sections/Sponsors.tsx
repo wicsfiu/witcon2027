@@ -128,9 +128,9 @@ const lilyPads = { 1: lilyPad1, 2: lilyPad2, 3: lilyPad3 };
 
 // Mobile & tablet-mini sizes (1 largest -> 2 medium -> 3 smallest); md: desktop sizes untouched
 const padSizeByPriority: Record<1 | 2 | 3, string> = {
-  1: "h-32 w-32 sm:h-36 sm:w-36 md:h-48 md:w-48",
-  2: "h-28 w-28 sm:h-32 sm:w-32 md:h-44 md:w-44",
-  3: "h-24 w-24 sm:h-28 sm:w-28 md:h-40 md:w-40",
+  1: "h-28 w-28 sm:h-32 sm:w-32 md:h-48 md:w-48",
+  2: "h-24 w-24 sm:h-28 sm:w-38 md:h-44 md:w-44",
+  3: "h-20 w-20 sm:h-22 sm:w-22 md:h-40 md:w-40",
 };
 
 const logoSizeByPriority: Record<1 | 2 | 3, string> = {
@@ -142,16 +142,16 @@ const logoSizeByPriority: Record<1 | 2 | 3, string> = {
 // Staggered left / center / right pond placements on mobile (reset at md: so desktop stays untouched)
 const mobilePondSlots = [
   { className: "left-[71%] top-[16%] rotate-2 md:static md:translate-x-0 md:translate-y-5 md:rotate-0" },
-  { className: "left-[26%] top-[18%] -rotate-5 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
+  { className: "left-[30%] top-[18%] -rotate-5 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
   { className: "left-[48%] top-[30%] -rotate-2 md:static md:translate-x-0 md:translate-y-5 md:rotate-0" },
-  { className: "left-[76%] top-[39%] rotate-3 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
-  { className: "left-[27%] top-[45%] rotate-1 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
+  { className: "left-[72%] top-[39%] rotate-3 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
+  { className: "left-[30%] top-[45%] rotate-1 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
   { className: "left-[60%] top-[52%] rotate-2 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
-  { className: "left-[26%] top-[64%] -rotate-5 md:static md:translate-x-0 md:translate-y-5 md:rotate-0" },
-  { className: "left-[76%] top-[70%] -rotate-2 md:static md:translate-x-0 md:translate-y-5 md:rotate-0" },
-  { className: "left-[46%] top-[78%] rotate-1 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
-  { className: "left-[75%] top-[88%] rotate-2 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
-  { className: "left-[25%] top-[89%] -rotate-4 md:static md:translate-x-0 md:translate-y-5 md:rotate-0" },
+  { className: "left-[28%] top-[64%] -rotate-5 md:static md:translate-x-0 md:translate-y-5 md:rotate-0" },
+  { className: "left-[72%] top-[66%] -rotate-2 md:static md:translate-x-0 md:translate-y-5 md:rotate-0" },
+  { className: "left-[46%] top-[76%] rotate-1 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
+  { className: "left-[70%] top-[88%] rotate-2 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
+  { className: "left-[30%] top-[89%] -rotate-4 md:static md:translate-x-0 md:translate-y-5 md:rotate-0" },
 ];
 
 function shuffle<T>(items: T[]): T[] {
