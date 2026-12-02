@@ -62,7 +62,7 @@ export default function CountdownTimer() {
 
   return (
     <section
-      className="mx-auto flex w-full flex-col items-center justify-center bg-cover bg-top bg-no-repeat bg-[image:var(--bg-mobile)] md:bg-none md:bg-transparent"
+      className="mx-auto flex w-full flex-col items-center justify-center bg-(image:--bg-mobile) bg-cover bg-top bg-no-repeat md:bg-none md:bg-transparent"
       style={countdownStyles}
     >
       <Header className="pt-20 pb-4 md:py-20 text-center text-burgundy">

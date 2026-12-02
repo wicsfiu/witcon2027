@@ -95,9 +95,16 @@ export async function uploadResume(userId: string, file: File) {
     throw new Error('Resume must be a PDF.');
   if (file.size > 600 * 1024) throw new Error('Resume must be 600 KB or smaller.');
 
+  const safeFileName = file.name
+    .replace(/[\\/]/g, '_')
+    .replace(/^\.+/, '')
+    .trim();
+
+  if (!safeFileName) throw new Error('Resume must have a valid filename.');
+
   const { error } = await supabase.storage
     .from('resumes')
-    .upload(`${userId}/resume.pdf`, file, { upsert: true, contentType: 'application/pdf' });
+    .upload(`${userId}/${safeFileName}`, file, { upsert: true, contentType: 'application/pdf' });
   if (error)
     throw new Error(
       'Resume upload failed. Your registration is still recoverable; please try again.',

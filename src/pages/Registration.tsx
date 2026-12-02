@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { use, useEffect, useRef, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -426,6 +426,33 @@ export default function Registration() {
     );
   }
 
+  const cutOffDate = new Date('03/26/2009')
+
+  function isAtLeast18YearsOld(dateString: string): boolean {
+    const today = new Date();
+    const birthDate = new Date(dateString);
+    const age = today.getFullYear() - birthDate.getFullYear();
+    const monthDifference = today.getMonth() - birthDate.getMonth();
+
+    if (age > 18) {
+      return true;
+    }
+
+    if (age === 18 && monthDifference >= 0) {
+      return true;
+    }
+
+    useEffect(() => {
+      if (birthDate > cutOffDate) {
+        setError('You must be at least 18 years old to register.');
+      } else {
+        setError('');
+      }
+    }, [birthDate]);
+
+    return false;
+  }
+
   // Step 2 of 2: full registration form
   return (
     <section
@@ -448,14 +475,7 @@ export default function Registration() {
           </p>
         </div>
 
-        {error && (
-          <div
-            role="alert"
-            className="mb-6 rounded-2xl border border-burgundy/40 bg-cream/95 p-3 text-center font-arima text-xs font-medium text-burgundy shadow-sm"
-          >
-            {error}
-          </div>
-        )}
+        
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* =========================================
@@ -551,6 +571,12 @@ export default function Registration() {
                       onChange={handleChange}
                       className="form-input !py-2 !text-xs"
                     />
+
+                    {!isAtLeast18YearsOld(formData.dateOfBirth) && formData.dateOfBirth && (
+                      <p role="alert" className="mt-1 font-arima text-[11px] text-burgundy">
+                        You must be at least 18 years old to register.
+                      </p>
+                    )}
                   </div>
 
                   {/* Country */}

@@ -19,6 +19,7 @@ import lilyPad3 from "../../assets/stickers/Third_Priority_LilyPad.png";
 import BG from "../../assets/Middle_backgrounds.jpeg";
 import mobileBaseBg from "../../assets/background_mobile.webp";
 import sponsorsTopMobileBg from "../../assets/sponsors_bg_mobile.webp";
+import sponsorsTopDesktopBg from "../../assets/Desktop_sponsors.png";
 
 interface Sponsor {
   name: string;
@@ -148,6 +149,31 @@ const mobileScatterClasses = [
   "-translate-x-2 translate-y-7 md:translate-x-0 md:translate-y-5",
 ];
 
+/** Number of pads in each of the two middle rows on desktop */
+const DESKTOP_MIDDLE_ROW_SIZE = 4;
+
+/**
+ * Splits the pond into desktop rows: two middle rows of 4, with the
+ * leftover pads split between a top and bottom row (e.g. 11 → 2 / 4 / 4 / 1).
+ */
+function toDesktopRows<T>(items: T[]): T[][] {
+  const middleTotal = Math.min(items.length, DESKTOP_MIDDLE_ROW_SIZE * 2);
+  const remainder = items.length - middleTotal;
+  const topCount = Math.ceil(remainder / 2);
+
+  const top = items.slice(0, topCount);
+  const middle = items.slice(topCount, topCount + middleTotal);
+  const bottom = items.slice(topCount + middleTotal);
+
+  const rows: T[][] = [];
+  if (top.length) rows.push(top);
+  for (let i = 0; i < middle.length; i += DESKTOP_MIDDLE_ROW_SIZE) {
+    rows.push(middle.slice(i, i + DESKTOP_MIDDLE_ROW_SIZE));
+  }
+  if (bottom.length) rows.push(bottom);
+  return rows;
+}
+
 function shuffle<T>(items: T[]): T[] {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -173,9 +199,42 @@ function useIsDesktop() {
   return isDesktop;
 }
 
+function SponsorPad({
+  sponsor,
+  positionClass,
+}: {
+  sponsor: Sponsor;
+  positionClass: string;
+}) {
+  return (
+    <li
+      className={`relative flex items-center justify-center ${
+        sponsor.combinedPad ? "" : "p-4"
+      } ${padSizeByPriority[sponsor.priority]} ${positionClass}`}
+    >
+      {!sponsor.combinedPad && (
+        <img
+          src={lilyPads[sponsor.priority]}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full select-none object-contain"
+        />
+      )}
+      <img
+        src={sponsor.logo}
+        alt={sponsor.name}
+        className={`relative z-10 object-contain ${
+          sponsor.logoClass ?? logoSizeByPriority[sponsor.priority]
+        }`}
+      />
+    </li>
+  );
+}
+
 export default function Sponsors() {
   // Shuffled once when the page loads (not on every re-render)
   const pond = useMemo(() => shuffle(sponsors), []);
+  const desktopRows = useMemo(() => toDesktopRows(pond), [pond]);
   const isDesktop = useIsDesktop();
 
   const sectionStyle: CSSProperties = isDesktop
@@ -191,7 +250,12 @@ export default function Sponsors() {
       };
 
   const pondBgStyle: CSSProperties | undefined = isDesktop
-    ? undefined
+    ? {
+        backgroundImage: `url(${sponsorsTopDesktopBg})`,
+        backgroundSize: "100% 100%",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }
     : {
         backgroundImage: `url("${sponsorsTopMobileBg}")`,
         backgroundSize: "100% 100%",
@@ -212,6 +276,7 @@ export default function Sponsors() {
         className="flex w-full justify-center pt-6 pb-10 md:pt-0 md:pb-0"
         style={pondBgStyle}
       >
+<<<<<<< Updated upstream
         <ul className="flex max-w-[52rem] flex-wrap items-center justify-center gap-x-4 gap-y-5 px-4 sm:gap-6 sm:px-6 md:gap-x-10 md:gap-y-8">
           {pond.map((sponsor, i) => {
             const mobileScatter = mobileScatterClasses[i % mobileScatterClasses.length];
@@ -253,6 +318,45 @@ export default function Sponsors() {
             );
           })}
         </ul>
+=======
+        {isDesktop ? (
+          // Desktop: explicit rows so the middle two always hold 4 pads.
+          // The pond image stretches to fit this box, so the padding pushes
+          // the rocky rim outward and keeps every pad on the water.
+          <div className="flex flex-col items-center gap-y-2 px-[12%] pt-52 pb-60">
+            {desktopRows.map((row, rowIndex) => (
+              <ul
+                key={rowIndex}
+                className="flex flex-nowrap items-center justify-center gap-x-10"
+              >
+                {row.map((sponsor, i) => (
+                  <SponsorPad
+                    key={sponsor.name}
+                    sponsor={sponsor}
+                    positionClass={i % 2 === 1 ? "translate-y-5" : "translate-y-0"}
+                  />
+                ))}
+              </ul>
+            ))}
+          </div>
+        ) : (
+          // Mobile: unchanged wrapping layout with organic scatter
+          <ul className="flex max-w-[52rem] flex-wrap items-center justify-center gap-x-4 gap-y-5 px-4 sm:gap-6 sm:px-6 md:gap-x-10 md:gap-y-8">
+            {pond.map((sponsor, i) => {
+              const mobileScatter = mobileScatterClasses[i % mobileScatterClasses.length];
+              const desktopStagger = i % 2 === 1 ? "md:translate-y-5" : "md:translate-y-0";
+
+              return (
+                <SponsorPad
+                  key={sponsor.name}
+                  sponsor={sponsor}
+                  positionClass={`${mobileScatter} ${desktopStagger}`}
+                />
+              );
+            })}
+          </ul>
+        )}
+>>>>>>> Stashed changes
       </div>
     </section>
   );

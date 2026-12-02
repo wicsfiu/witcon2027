@@ -72,7 +72,8 @@ begin
     select 1
     from storage.objects
     where bucket_id = 'resumes'
-      and name = (auth.uid())::text || '/resume.pdf'
+      and (storage.foldername(name))[1] = (auth.uid())::text
+      and lower(name) like '%.pdf'
   ) then
     raise exception 'Resume is required';
   end if;
