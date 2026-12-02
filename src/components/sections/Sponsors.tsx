@@ -23,6 +23,7 @@ import sponsorsTopMobileBg from "../../assets/sponsors_bg_mobile.webp";
 interface Sponsor {
   name: string;
   logo: string;
+  careersUrl: string;
   priority: 1 | 2 | 3;
   /** Optional custom size/offset classes to fine-tune specific logos */
   logoClass?: string;
@@ -36,6 +37,7 @@ const sponsors: Sponsor[] = [
   {
     name: "Akamai",
     logo: akamaiLogo,
+    careersUrl: "https://www.akamai.com/careers",
     priority: 1,
     combinedPad: true,
     logoClass: FULL_PAD_CLASS,
@@ -43,6 +45,7 @@ const sponsors: Sponsor[] = [
   {
     name: "Assurant",
     logo: assLogo,
+    careersUrl: "https://www.assurant.com/careers",
     priority: 1,
     combinedPad: true,
     logoClass: "h-[82%] w-[82%] select-none object-contain",
@@ -50,6 +53,7 @@ const sponsors: Sponsor[] = [
   {
     name: "BNY",
     logo: bnyLogo,
+    careersUrl: "https://www.bny.com/corporate/global/en/careers.html",
     priority: 2,
     combinedPad: true,
     logoClass: FULL_PAD_CLASS,
@@ -57,6 +61,7 @@ const sponsors: Sponsor[] = [
   {
     name: "Chevron",
     logo: chevronLogo,
+    careersUrl: "https://careers.chevron.com/",
     priority: 1,
     combinedPad: true,
     logoClass: "h-[82%] w-[82%] select-none object-contain",
@@ -64,6 +69,7 @@ const sponsors: Sponsor[] = [
   {
     name: "Datadog",
     logo: datadogLogo,
+    careersUrl: "https://careers.datadoghq.com/",
     priority: 2,
     combinedPad: true,
     logoClass: "h-[80%] w-[80%] select-none object-contain",
@@ -71,6 +77,7 @@ const sponsors: Sponsor[] = [
   {
     name: "Ford",
     logo: fordLogo,
+    careersUrl: "https://careers.ford.com/",
     priority: 1,
     combinedPad: true,
     logoClass: FULL_PAD_CLASS,
@@ -78,6 +85,7 @@ const sponsors: Sponsor[] = [
   {
     name: "Google",
     logo: googleLogo,
+    careersUrl: "https://www.google.com/about/careers/applications/",
     priority: 3,
     combinedPad: true,
     logoClass: FULL_PAD_CLASS,
@@ -85,6 +93,7 @@ const sponsors: Sponsor[] = [
   {
     name: "Microsoft",
     logo: microsoftLogo,
+    careersUrl: "https://careers.microsoft.com/",
     priority: 3,
     combinedPad: true,
     logoClass: FULL_PAD_CLASS,
@@ -92,6 +101,7 @@ const sponsors: Sponsor[] = [
   {
     name: "Pfizer",
     logo: pfizerLogo,
+    careersUrl: "https://www.pfizer.com/about/careers",
     priority: 2,
     combinedPad: true,
     logoClass: FULL_PAD_CLASS,
@@ -99,6 +109,7 @@ const sponsors: Sponsor[] = [
   {
     name: "Truist",
     logo: truistLogo,
+    careersUrl: "https://www.truist.com/careers",
     priority: 3,
     combinedPad: true,
     logoClass: FULL_PAD_CLASS,
@@ -106,6 +117,7 @@ const sponsors: Sponsor[] = [
   {
     name: "UKG",
     logo: ukgLogo,
+    careersUrl: "https://www.ukg.com/about-us/careers",
     priority: 2,
     combinedPad: true,
     logoClass: FULL_PAD_CLASS,
@@ -209,24 +221,34 @@ export default function Sponsors() {
               <li
                 key={sponsor.name}
                 className={`relative flex items-center justify-center ${
-                  sponsor.combinedPad ? "" : "p-4"
-                } ${padSizeByPriority[sponsor.priority]} ${mobileScatter} ${desktopStagger}`}
+                  padSizeByPriority[sponsor.priority]
+                } ${mobileScatter} ${desktopStagger}`}
               >
-                {!sponsor.combinedPad && (
-                  <img
-                    src={lilyPads[sponsor.priority]}
-                    alt=""
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 h-full w-full select-none object-contain"
-                  />
-                )}
-                <img
-                  src={sponsor.logo}
-                  alt={sponsor.name}
-                  className={`relative z-10 object-contain ${
-                    sponsor.logoClass ?? logoSizeByPriority[sponsor.priority]
+                <a
+                  href={sponsor.careersUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${sponsor.name} careers (opens in a new tab)`}
+                  className={`group relative flex h-full w-full items-center justify-center rounded-full transition-transform duration-200 hover:scale-105 focus-visible:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hot-pink ${
+                    sponsor.combinedPad ? "" : "p-4"
                   }`}
-                />
+                >
+                  {!sponsor.combinedPad && (
+                    <img
+                      src={lilyPads[sponsor.priority]}
+                      alt=""
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 h-full w-full select-none object-contain"
+                    />
+                  )}
+                  <img
+                    src={sponsor.logo}
+                    alt={sponsor.name}
+                    className={`relative z-10 object-contain ${
+                      sponsor.logoClass ?? logoSizeByPriority[sponsor.priority]
+                    }`}
+                  />
+                </a>
               </li>
             );
           })}
