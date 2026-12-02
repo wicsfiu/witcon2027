@@ -11,6 +11,8 @@ import chevronLogo from "../../assets/logos/chevron_pad.svg";
 import datadogLogo from "../../assets/logos/datadog_pad.svg";
 import pfizerLogo from "../../assets/logos/pfizer_pad.svg";
 import truistLogo from "../../assets/logos/truist_pad.svg";
+import cattailSticker from "../../assets/stickers/cattail.webp";
+import shrubsSticker from "../../assets/stickers/shrub.webp";
 
 import lilyPad1 from "../../assets/stickers/Highest_Priority_LilyPad.svg";
 import lilyPad2 from "../../assets/stickers/Second_Priority_LilyPad.svg";
@@ -23,6 +25,7 @@ import sponsorsTopMobileBg from "../../assets/sponsors_bg_mobile.webp";
 interface Sponsor {
   name: string;
   logo: string;
+  careersUrl: string;
   priority: 1 | 2 | 3;
   /** Optional custom size/offset classes to fine-tune specific logos */
   logoClass?: string;
@@ -36,6 +39,7 @@ const sponsors: Sponsor[] = [
   {
     name: "Akamai",
     logo: akamaiLogo,
+    careersUrl: "https://www.akamai.com/careers",
     priority: 1,
     combinedPad: true,
     logoClass: FULL_PAD_CLASS,
@@ -43,6 +47,7 @@ const sponsors: Sponsor[] = [
   {
     name: "Assurant",
     logo: assLogo,
+    careersUrl: "https://www.assurant.com/careers",
     priority: 1,
     combinedPad: true,
     logoClass: "h-[82%] w-[82%] select-none object-contain",
@@ -50,6 +55,7 @@ const sponsors: Sponsor[] = [
   {
     name: "BNY",
     logo: bnyLogo,
+    careersUrl: "https://www.bny.com/corporate/global/en/careers.html",
     priority: 2,
     combinedPad: true,
     logoClass: FULL_PAD_CLASS,
@@ -57,6 +63,7 @@ const sponsors: Sponsor[] = [
   {
     name: "Chevron",
     logo: chevronLogo,
+    careersUrl: "https://careers.chevron.com/",
     priority: 1,
     combinedPad: true,
     logoClass: "h-[82%] w-[82%] select-none object-contain",
@@ -64,6 +71,7 @@ const sponsors: Sponsor[] = [
   {
     name: "Datadog",
     logo: datadogLogo,
+    careersUrl: "https://careers.datadoghq.com/",
     priority: 2,
     combinedPad: true,
     logoClass: "h-[80%] w-[80%] select-none object-contain",
@@ -71,6 +79,7 @@ const sponsors: Sponsor[] = [
   {
     name: "Ford",
     logo: fordLogo,
+    careersUrl: "https://careers.ford.com/",
     priority: 1,
     combinedPad: true,
     logoClass: FULL_PAD_CLASS,
@@ -78,6 +87,7 @@ const sponsors: Sponsor[] = [
   {
     name: "Google",
     logo: googleLogo,
+    careersUrl: "https://www.google.com/about/careers/applications/",
     priority: 3,
     combinedPad: true,
     logoClass: FULL_PAD_CLASS,
@@ -85,6 +95,7 @@ const sponsors: Sponsor[] = [
   {
     name: "Microsoft",
     logo: microsoftLogo,
+    careersUrl: "https://careers.microsoft.com/",
     priority: 3,
     combinedPad: true,
     logoClass: FULL_PAD_CLASS,
@@ -92,6 +103,7 @@ const sponsors: Sponsor[] = [
   {
     name: "Pfizer",
     logo: pfizerLogo,
+    careersUrl: "https://www.pfizer.com/about/careers",
     priority: 2,
     combinedPad: true,
     logoClass: FULL_PAD_CLASS,
@@ -99,6 +111,7 @@ const sponsors: Sponsor[] = [
   {
     name: "Truist",
     logo: truistLogo,
+    careersUrl: "https://www.truist.com/careers",
     priority: 3,
     combinedPad: true,
     logoClass: FULL_PAD_CLASS,
@@ -106,6 +119,7 @@ const sponsors: Sponsor[] = [
   {
     name: "UKG",
     logo: ukgLogo,
+    careersUrl: "https://www.ukg.com/about-us/careers",
     priority: 2,
     combinedPad: true,
     logoClass: FULL_PAD_CLASS,
@@ -114,10 +128,11 @@ const sponsors: Sponsor[] = [
 
 const lilyPads = { 1: lilyPad1, 2: lilyPad2, 3: lilyPad3 };
 
+// Mobile & tablet-mini sizes (1 largest -> 2 medium -> 3 smallest); md: desktop sizes untouched
 const padSizeByPriority: Record<1 | 2 | 3, string> = {
-  1: "h-44 w-44 sm:h-48 sm:w-48 md:h-48 md:w-48",
-  2: "h-40 w-40 sm:h-44 sm:w-44 md:h-44 md:w-44",
-  3: "h-36 w-36 sm:h-40 sm:w-40 md:h-40 md:w-40",
+  1: "h-28 w-28 sm:h-32 sm:w-32 md:h-48 md:w-48",
+  2: "h-24 w-24 sm:h-28 sm:w-38 md:h-44 md:w-44",
+  3: "h-20 w-20 sm:h-22 sm:w-22 md:h-40 md:w-40",
 };
 
 const logoSizeByPriority: Record<1 | 2 | 3, string> = {
@@ -126,14 +141,19 @@ const logoSizeByPriority: Record<1 | 2 | 3, string> = {
   3: "max-h-12 max-w-20 sm:max-h-14 sm:max-w-22 md:max-h-16 md:max-w-24",
 };
 
-// Mobile-only organic scatter offsets (reset at md: so desktop stays untouched)
-const mobileScatterClasses = [
-  "-translate-x-4 translate-y-1 md:translate-x-0 md:translate-y-0",
-  "translate-x-5 translate-y-5 md:translate-x-0 md:translate-y-5",
-  "translate-x-2 -translate-y-1 md:translate-x-0 md:translate-y-0",
-  "-translate-x-5 translate-y-6 md:translate-x-0 md:translate-y-5",
-  "translate-x-4 translate-y-2 md:translate-x-0 md:translate-y-0",
-  "-translate-x-2 translate-y-7 md:translate-x-0 md:translate-y-5",
+// Staggered left / center / right pond placements on mobile (reset at md: so desktop stays untouched)
+const mobilePondSlots = [
+  { className: "left-[71%] top-[16%] rotate-2 md:static md:translate-x-0 md:translate-y-5 md:rotate-0" },
+  { className: "left-[30%] top-[18%] -rotate-5 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
+  { className: "left-[48%] top-[30%] -rotate-2 md:static md:translate-x-0 md:translate-y-5 md:rotate-0" },
+  { className: "left-[72%] top-[39%] rotate-3 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
+  { className: "left-[30%] top-[45%] rotate-1 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
+  { className: "left-[60%] top-[52%] rotate-2 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
+  { className: "left-[28%] top-[64%] -rotate-5 md:static md:translate-x-0 md:translate-y-5 md:rotate-0" },
+  { className: "left-[72%] top-[66%] -rotate-2 md:static md:translate-x-0 md:translate-y-5 md:rotate-0" },
+  { className: "left-[46%] top-[76%] rotate-1 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
+  { className: "left-[70%] top-[88%] rotate-2 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
+  { className: "left-[30%] top-[89%] -rotate-4 md:static md:translate-x-0 md:translate-y-5 md:rotate-0" },
 ];
 
 function shuffle<T>(items: T[]): T[] {
@@ -192,41 +212,95 @@ export default function Sponsors() {
       className="mx-auto flex w-full flex-col items-center py-16 md:aspect-1536/1065 md:py-24"
       style={sectionStyle}
     >
+      <style>{`
+        @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+          @keyframes sponsorPadBob {
+            0%, 100% {
+              transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+              transform: translateY(-6px) rotate(2deg);
+            }
+          }
+          .sponsor-pad-bob {
+            animation: sponsorPadBob 4s ease-in-out infinite;
+            will-change: transform;
+          }
+        }
+      `}</style>
+
       <h2 className="mb-8 text-center font-the-seasons text-4xl tracking-wide text-burgundy md:mb-12 md:text-5xl">
         Past Sponsors
       </h2>
 
       <div
-        className="flex w-full justify-center pt-6 pb-10 md:pt-0 md:pb-0"
+        className="relative flex w-full justify-center overflow-x-clip pt-6 pb-10 md:static md:overflow-visible md:pt-0 md:pb-0"
         style={pondBgStyle}
       >
-        <ul className="flex max-w-[52rem] flex-wrap items-center justify-center gap-x-4 gap-y-5 px-4 sm:gap-6 sm:px-6 md:gap-x-10 md:gap-y-8">
+        {/* Mobile pond border botanicals */}
+        <img
+          src={cattailSticker}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute top-4 left-25 z-10 w-12 rotate-1 select-none md:hidden"
+        />
+        <img
+          src={shrubsSticker}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute right-11 bottom-42 z-10 w-16 rotate-2 select-none md:hidden"
+        />
+        <img
+          src={cattailSticker}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute right-10 bottom-40 z-10 w-12 rotate-2 select-none md:hidden"
+        />
+
+        <ul className="max-md:relative max-md:h-[42rem] max-md:w-full max-md:max-w-[23rem] md:flex md:max-w-[52rem] md:flex-wrap md:items-center md:justify-center md:gap-x-10 md:gap-y-8 md:px-6">
           {pond.map((sponsor, i) => {
-            const mobileScatter = mobileScatterClasses[i % mobileScatterClasses.length];
+            const mobileSlot = mobilePondSlots[i % mobilePondSlots.length];
             const desktopStagger = i % 2 === 1 ? "md:translate-y-5" : "md:translate-y-0";
 
             return (
               <li
                 key={sponsor.name}
-                className={`relative flex items-center justify-center ${
-                  sponsor.combinedPad ? "" : "p-4"
-                } ${padSizeByPriority[sponsor.priority]} ${mobileScatter} ${desktopStagger}`}
+                className={`max-md:absolute max-md:-translate-x-1/2 max-md:-translate-y-1/2 flex items-center justify-center ${
+                  padSizeByPriority[sponsor.priority]
+                } ${mobileSlot.className} ${desktopStagger}`}
               >
-                {!sponsor.combinedPad && (
-                  <img
-                    src={lilyPads[sponsor.priority]}
-                    alt=""
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 h-full w-full select-none object-contain"
-                  />
-                )}
-                <img
-                  src={sponsor.logo}
-                  alt={sponsor.name}
-                  className={`relative z-10 object-contain ${
-                    sponsor.logoClass ?? logoSizeByPriority[sponsor.priority]
+                <a
+                  href={sponsor.careersUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${sponsor.name} careers (opens in a new tab)`}
+                  style={
+                    !isDesktop
+                      ? {
+                          animationDelay: `${-((i * 0.65) % 3.8)}s`,
+                        }
+                      : undefined
+                  }
+                  className={`sponsor-pad-bob group relative flex h-full w-full items-center justify-center rounded-full transition-transform duration-200 hover:scale-105 focus-visible:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hot-pink ${
+                    sponsor.combinedPad ? "" : "p-4"
                   }`}
-                />
+                >
+                  {!sponsor.combinedPad && (
+                    <img
+                      src={lilyPads[sponsor.priority]}
+                      alt=""
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 h-full w-full select-none object-contain"
+                    />
+                  )}
+                  <img
+                    src={sponsor.logo}
+                    alt={sponsor.name}
+                    className={`relative z-10 object-contain ${
+                      sponsor.logoClass ?? logoSizeByPriority[sponsor.priority]
+                    }`}
+                  />
+                </a>
               </li>
             );
           })}

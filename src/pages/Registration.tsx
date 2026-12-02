@@ -14,7 +14,8 @@ import birdSticker from '../assets/stickers/bird.svg';
 import butterflySideSticker from '../assets/stickers/butterflyside.svg';
 import butterflySticker from '../assets/stickers/butterfly.svg';
 import froggySticker from '../assets/stickers/froggy.svg';
-import sunflowerSticker from '../assets/stickers/sunflower.svg';
+import mushroomSticker from '../assets/stickers/mushroom.svg';
+import motherboardSticker from '../assets/stickers/motherboard.svg';
 
 // Same rules as the check constraints on the registrations table
 const LINKEDIN_PATTERN = /^https:\/\/([a-z]+\.)?linkedin\.com\//i;
@@ -850,6 +851,14 @@ export default function Registration() {
                   </div>
                 )}
               </div>
+              <div className="mt-3 hidden justify-center lg:flex">
+                <img
+                  src={motherboardSticker}
+                  alt=""
+                  aria-hidden="true"
+                  className="mt-6 pointer-events-none  w-26 -rotate-1 drop-shadow-sm select-none"
+                />
+              </div>
             </div>
 
             {/* Academic Information */}
@@ -1070,10 +1079,10 @@ export default function Registration() {
                 </div>
               </div>
 
-              {/* Smaller sunflower sticker so it doesn't over-stretch the section */}
+              {/* Smaller mushroom sticker so it doesn't over-stretch the section */}
               <div className="mt-3 hidden justify-center lg:flex">
                 <img
-                  src={sunflowerSticker}
+                  src={mushroomSticker}
                   alt=""
                   aria-hidden="true"
                   className="pointer-events-none w-24 -rotate-3 drop-shadow-sm select-none"
