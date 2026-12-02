@@ -5,6 +5,7 @@ import { getRegistration } from '../data/registration';
 import witcon2027Background from '../assets/BG.jpeg';
 import butterflySideSticker from '../assets/stickers/butterflyside.svg';
 import cellphoneSticker from '../assets/stickers/cellphone.svg';
+import computerSticker from '../assets/stickers/computer.svg';
 
 interface ProfileData {
   firstName: string;
@@ -168,6 +169,13 @@ export default function Profile() {
               <InfoRow label="Level of Study" value={profile.levelOfStudy} />
               <InfoRow label="Year" value={profile.yearLevel} />
             </div>
+
+            <img
+              src={computerSticker}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none hidden md:block absolute bottom-10 left-1/2 w-45 -translate-x-1/2 rotate-6 drop-shadow-sm select-none sm:w-43"
+            />
           </section>
 
           <div className="flex flex-col gap-5">
