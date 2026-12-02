@@ -14,11 +14,11 @@ import truistLogo from "../../assets/logos/truist_pad.svg";
 import cattailSticker from "../../assets/stickers/cattail.webp";
 import shrubsSticker from "../../assets/stickers/shrub.webp";
 
-import lilyPad1 from "../../assets/stickers/Highest_Priority_LilyPad.png";
-import lilyPad2 from "../../assets/stickers/Second_Priority_LilyPad.png";
-import lilyPad3 from "../../assets/stickers/Third_Priority_LilyPad.png";
+import lilyPad1 from "../../assets/stickers/Highest_Priority_LilyPad.svg";
+import lilyPad2 from "../../assets/stickers/Second_Priority_LilyPad.svg";
+import lilyPad3 from "../../assets/stickers/Third_Priority_LilyPad.svg";
 
-import BG from "../../assets/Middle_backgrounds.jpeg";
+import BG from "../../assets/Middle_backgrounds.webp";
 import mobileBaseBg from "../../assets/background_mobile.webp";
 import sponsorsTopMobileBg from "../../assets/sponsors_bg_mobile.webp";
 

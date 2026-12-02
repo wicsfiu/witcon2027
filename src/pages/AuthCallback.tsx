@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { hasRegistration } from '../data/registration';
 import { supabase } from '../lib/supabaseClient';
-import witcon2027Background from '../assets/witcon2027_background.jpeg';
+import witcon2027Background from '../assets/witcon2027_background.webp';
 
 export default function AuthCallback() {
   const navigate = useNavigate();

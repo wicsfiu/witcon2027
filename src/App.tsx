@@ -15,7 +15,7 @@ import ResetPassword from './pages/ResetPassword';
 import Profile from './pages/Profile';
 import AuthCallback from './pages/AuthCallback';
 
-import witcon2027Background from './assets/witcon2027_background.jpeg';
+import witcon2027Background from './assets/witcon2027_background.webp';
 import mobileBackground from './assets/background_mobile.webp';
 
 function useIsDesktop() {

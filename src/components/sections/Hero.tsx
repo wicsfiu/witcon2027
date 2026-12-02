@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import witconLogo from '../../assets/stickers/witcon27.svg';
-import landingBackground from '../../assets/Landing_Page_Background.png';
-import landingMobileBackground from '../../assets/Landing_Page_Mobile.png';
+import landingBackground from '../../assets/Landing_Page_Background.webp';
+import landingMobileBackground from '../../assets/Landing_Page_Mobile.webp';
 
 export default function Hero() {
   const heroStyles = {

@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import BG from "../../assets/final_background.jpeg";
+import BG from "../../assets/final_background.webp";
 import bottomBackgroundMobile from "../../assets/bottom_background_mobile.webp";
 
 interface FAQ {
