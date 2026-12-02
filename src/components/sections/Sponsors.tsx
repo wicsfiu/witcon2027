@@ -126,10 +126,11 @@ const sponsors: Sponsor[] = [
 
 const lilyPads = { 1: lilyPad1, 2: lilyPad2, 3: lilyPad3 };
 
+// Mobile & tablet-mini sizes (1 largest -> 2 medium -> 3 smallest); md: desktop sizes untouched
 const padSizeByPriority: Record<1 | 2 | 3, string> = {
-  1: "h-44 w-44 sm:h-48 sm:w-48 md:h-48 md:w-48",
-  2: "h-40 w-40 sm:h-44 sm:w-44 md:h-44 md:w-44",
-  3: "h-36 w-36 sm:h-40 sm:w-40 md:h-40 md:w-40",
+  1: "h-32 w-32 sm:h-36 sm:w-36 md:h-48 md:w-48",
+  2: "h-28 w-28 sm:h-32 sm:w-32 md:h-44 md:w-44",
+  3: "h-24 w-24 sm:h-28 sm:w-28 md:h-40 md:w-40",
 };
 
 const logoSizeByPriority: Record<1 | 2 | 3, string> = {
@@ -138,14 +139,19 @@ const logoSizeByPriority: Record<1 | 2 | 3, string> = {
   3: "max-h-12 max-w-20 sm:max-h-14 sm:max-w-22 md:max-h-16 md:max-w-24",
 };
 
-// Mobile-only organic scatter offsets (reset at md: so desktop stays untouched)
-const mobileScatterClasses = [
-  "-translate-x-4 translate-y-1 md:translate-x-0 md:translate-y-0",
-  "translate-x-5 translate-y-5 md:translate-x-0 md:translate-y-5",
-  "translate-x-2 -translate-y-1 md:translate-x-0 md:translate-y-0",
-  "-translate-x-5 translate-y-6 md:translate-x-0 md:translate-y-5",
-  "translate-x-4 translate-y-2 md:translate-x-0 md:translate-y-0",
-  "-translate-x-2 translate-y-7 md:translate-x-0 md:translate-y-5",
+// Staggered left / center / right pond placements on mobile (reset at md: so desktop stays untouched)
+const mobilePondSlots = [
+  { className: "left-[71%] top-[16%] rotate-2 md:static md:translate-x-0 md:translate-y-5 md:rotate-0" },
+  { className: "left-[26%] top-[18%] -rotate-5 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
+  { className: "left-[48%] top-[30%] -rotate-2 md:static md:translate-x-0 md:translate-y-5 md:rotate-0" },
+  { className: "left-[76%] top-[39%] rotate-3 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
+  { className: "left-[27%] top-[45%] rotate-1 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
+  { className: "left-[60%] top-[52%] rotate-2 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
+  { className: "left-[26%] top-[64%] -rotate-5 md:static md:translate-x-0 md:translate-y-5 md:rotate-0" },
+  { className: "left-[76%] top-[70%] -rotate-2 md:static md:translate-x-0 md:translate-y-5 md:rotate-0" },
+  { className: "left-[46%] top-[78%] rotate-1 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
+  { className: "left-[75%] top-[88%] rotate-2 md:static md:translate-x-0 md:translate-y-0 md:rotate-0" },
+  { className: "left-[25%] top-[89%] -rotate-4 md:static md:translate-x-0 md:translate-y-5 md:rotate-0" },
 ];
 
 function shuffle<T>(items: T[]): T[] {
@@ -175,6 +181,7 @@ function useIsDesktop() {
 
 export default function Sponsors() {
   // Shuffled once when the page loads (not on every re-render)
+  // const pond = sponsors;
   const pond = useMemo(() => shuffle(sponsors), []);
   const isDesktop = useIsDesktop();
 
@@ -204,6 +211,23 @@ export default function Sponsors() {
       className="mx-auto flex w-full flex-col items-center py-16 md:aspect-1536/1065 md:py-24"
       style={sectionStyle}
     >
+      <style>{`
+        @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+          @keyframes sponsorPadBob {
+            0%, 100% {
+              transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+              transform: translateY(-6px) rotate(2deg);
+            }
+          }
+          .sponsor-pad-bob {
+            animation: sponsorPadBob 4s ease-in-out infinite;
+            will-change: transform;
+          }
+        }
+      `}</style>
+
       <h2 className="mb-8 text-center font-the-seasons text-4xl tracking-wide text-burgundy md:mb-12 md:text-5xl">
         Past Sponsors
       </h2>
@@ -211,25 +235,32 @@ export default function Sponsors() {
       <div
         className="flex w-full justify-center pt-6 pb-10 md:pt-0 md:pb-0"
         style={pondBgStyle}
-      >
-        <ul className="flex max-w-[52rem] flex-wrap items-center justify-center gap-x-4 gap-y-5 px-4 sm:gap-6 sm:px-6 md:gap-x-10 md:gap-y-8">
+>
+        <ul className="max-md:relative max-md:h-[42rem] max-md:w-full max-md:max-w-[23rem] md:flex md:max-w-[52rem] md:flex-wrap md:items-center md:justify-center md:gap-x-10 md:gap-y-8 md:px-6">
           {pond.map((sponsor, i) => {
-            const mobileScatter = mobileScatterClasses[i % mobileScatterClasses.length];
+            const mobileSlot = mobilePondSlots[i % mobilePondSlots.length];
             const desktopStagger = i % 2 === 1 ? "md:translate-y-5" : "md:translate-y-0";
 
             return (
               <li
                 key={sponsor.name}
-                className={`relative flex items-center justify-center ${
+                className={`max-md:absolute max-md:-translate-x-1/2 max-md:-translate-y-1/2 flex items-center justify-center ${
                   padSizeByPriority[sponsor.priority]
-                } ${mobileScatter} ${desktopStagger}`}
+                } ${mobileSlot.className} ${desktopStagger}`}
               >
                 <a
                   href={sponsor.careersUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${sponsor.name} careers (opens in a new tab)`}
-                  className={`group relative flex h-full w-full items-center justify-center rounded-full transition-transform duration-200 hover:scale-105 focus-visible:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hot-pink ${
+                  style={
+                    !isDesktop
+                      ? {
+                          animationDelay: `${-((i * 0.65) % 3.8)}s`,
+                        }
+                      : undefined
+                  }
+                  className={`sponsor-pad-bob group relative flex h-full w-full items-center justify-center rounded-full transition-transform duration-200 hover:scale-105 focus-visible:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hot-pink ${
                     sponsor.combinedPad ? "" : "p-4"
                   }`}
                 >
