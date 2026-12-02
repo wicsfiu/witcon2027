@@ -11,6 +11,8 @@ import chevronLogo from "../../assets/logos/chevron_pad.svg";
 import datadogLogo from "../../assets/logos/datadog_pad.svg";
 import pfizerLogo from "../../assets/logos/pfizer_pad.svg";
 import truistLogo from "../../assets/logos/truist_pad.svg";
+import cattailSticker from "../../assets/stickers/cattail.webp";
+import shrubsSticker from "../../assets/stickers/shrub.webp";
 
 import lilyPad1 from "../../assets/stickers/Highest_Priority_LilyPad.png";
 import lilyPad2 from "../../assets/stickers/Second_Priority_LilyPad.png";
@@ -181,7 +183,6 @@ function useIsDesktop() {
 
 export default function Sponsors() {
   // Shuffled once when the page loads (not on every re-render)
-  // const pond = sponsors;
   const pond = useMemo(() => shuffle(sponsors), []);
   const isDesktop = useIsDesktop();
 
@@ -233,9 +234,29 @@ export default function Sponsors() {
       </h2>
 
       <div
-        className="flex w-full justify-center pt-6 pb-10 md:pt-0 md:pb-0"
+        className="relative flex w-full justify-center overflow-x-clip pt-6 pb-10 md:static md:overflow-visible md:pt-0 md:pb-0"
         style={pondBgStyle}
->
+      >
+        {/* Mobile pond border botanicals */}
+        <img
+          src={cattailSticker}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute top-4 left-25 z-10 w-12 rotate-1 select-none md:hidden"
+        />
+        <img
+          src={shrubsSticker}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute right-11 bottom-42 z-10 w-16 rotate-2 select-none md:hidden"
+        />
+        <img
+          src={cattailSticker}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute right-10 bottom-40 z-10 w-12 rotate-2 select-none md:hidden"
+        />
+
         <ul className="max-md:relative max-md:h-[42rem] max-md:w-full max-md:max-w-[23rem] md:flex md:max-w-[52rem] md:flex-wrap md:items-center md:justify-center md:gap-x-10 md:gap-y-8 md:px-6">
           {pond.map((sponsor, i) => {
             const mobileSlot = mobilePondSlots[i % mobilePondSlots.length];
