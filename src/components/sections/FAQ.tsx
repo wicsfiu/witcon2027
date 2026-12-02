@@ -79,11 +79,11 @@ export default function Faq() {
 
   return (
     <section
-      className="mx-auto px-3 py-12 sm:px-6 lg:py-24 md:aspect-1536/1069"
+      className="mx-auto w-full px-3 py-12 sm:px-6 md:px-0 md:py-16"
       style={sectionStyle}
     >
       {/* Section heading */}
-      <div className="mx-auto max-w-4xl px-3 py-4 sm:p-6">
+      <div className="mx-auto max-w-4xl px-3 py-4 sm:p-6 md:px-0 md:py-0">
         <div className="mb-8 text-center">
           <h2 className="font-the-seasons text-3xl font-bold text-burgundy sm:text-5xl">
             FAQ
@@ -95,7 +95,7 @@ export default function Faq() {
         </div>
 
         {/* FAQ list */}
-        <div className="space-y-3 sm:space-y-4 sm:px-4">
+        <div className="space-y-3 sm:space-y-4 sm:px-4 md:px-0">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
 

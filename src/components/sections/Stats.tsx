@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
 import mobileBaseBg from "../../assets/background_mobile.webp";
+import desktopBaseBg from "../../assets/Middle_backgrounds.jpeg";
 import pieChartImg from "../../assets/Stats.png";
+import Header from "../text/Header";
 
 export default function Stats() {
   const otherStats = [
@@ -12,12 +14,13 @@ export default function Stats() {
 
   const sectionStyles = {
     "--bg-mobile": `url(${mobileBaseBg})`,
+    "--bg-desktop": `url(${desktopBaseBg})`,
   } as CSSProperties;
 
   return (
     <section
+      className="mx-auto w-full bg-[image:var(--bg-mobile)]  md:bg-[image:var(--bg-desktop)] bg-cover bg-top bg-no-repeat py-14 md:py-24"
       style={sectionStyles}
-      className="mx-auto w-full bg-[image:var(--bg-mobile)] bg-cover bg-top bg-no-repeat py-14 md:bg-none md:bg-transparent md:py-24"
     >
       <div className="mx-auto max-w-6xl px-6 md:px-12">
         {/* Heading in Burgundy */}

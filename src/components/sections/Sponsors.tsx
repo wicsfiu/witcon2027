@@ -21,6 +21,7 @@ import lilyPad3 from "../../assets/stickers/Third_Priority_LilyPad.png";
 import BG from "../../assets/Middle_backgrounds.jpeg";
 import mobileBaseBg from "../../assets/background_mobile.webp";
 import sponsorsTopMobileBg from "../../assets/sponsors_bg_mobile.webp";
+import sponsorsTopDesktopBg from "../../assets/Desktop_sponsors.png";
 
 interface Sponsor {
   name: string;
@@ -156,6 +157,31 @@ const mobilePondSlots = [
   { className: "left-[30%] top-[89%] -rotate-4 md:static md:translate-x-0 md:translate-y-5 md:rotate-0" },
 ];
 
+/** Number of pads in each of the two middle rows on desktop */
+const DESKTOP_MIDDLE_ROW_SIZE = 4;
+
+/**
+- Splits the pond into desktop rows: two middle rows of 4, with the
+- leftover pads split between a top and bottom row (e.g. 11 → 2 / 4 / 4 / 1).
+ */
+function toDesktopRows<T>(items: T[]): T[][] {
+  const middleTotal = Math.min(items.length, DESKTOP_MIDDLE_ROW_SIZE * 2);
+  const remainder = items.length - middleTotal;
+  const topCount = Math.ceil(remainder / 2);
+
+  const top = items.slice(0, topCount);
+  const middle = items.slice(topCount, topCount + middleTotal);
+  const bottom = items.slice(topCount + middleTotal);
+
+  const rows: T[][] = [];
+  if (top.length) rows.push(top);
+  for (let i = 0; i < middle.length; i += DESKTOP_MIDDLE_ROW_SIZE) {
+    rows.push(middle.slice(i, i + DESKTOP_MIDDLE_ROW_SIZE));
+  }
+  if (bottom.length) rows.push(bottom);
+  return rows;
+}
+
 function shuffle<T>(items: T[]): T[] {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -181,9 +207,59 @@ function useIsDesktop() {
   return isDesktop;
 }
 
+function SponsorPad({
+  sponsor,
+  positionClass,
+  bobDelaySeconds,
+}: {
+  sponsor: Sponsor;
+  positionClass: string;
+  bobDelaySeconds?: number;
+}) {
+  return (
+    <li
+      className={`relative flex items-center justify-center ${
+        padSizeByPriority[sponsor.priority]
+      } ${positionClass}`}
+    >
+      <a
+        href={sponsor.careersUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${sponsor.name} careers (opens in a new tab)`}
+        style={
+          bobDelaySeconds !== undefined
+            ? { animationDelay: `${bobDelaySeconds}s` }
+            : undefined
+        }
+        className={`sponsor-pad-bob group relative flex h-full w-full items-center justify-center rounded-full transition-transform duration-200 hover:scale-105 focus-visible:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hot-pink ${
+          sponsor.combinedPad ? "" : "p-4"
+        }`}
+      >
+        {!sponsor.combinedPad && (
+          <img
+            src={lilyPads[sponsor.priority]}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full select-none object-contain"
+          />
+        )}
+        <img
+          src={sponsor.logo}
+          alt={sponsor.name}
+          className={`relative z-10 object-contain ${
+            sponsor.logoClass ?? logoSizeByPriority[sponsor.priority]
+          }`}
+        />
+      </a>
+    </li>
+  );
+}
+
 export default function Sponsors() {
   // Shuffled once when the page loads (not on every re-render)
   const pond = useMemo(() => shuffle(sponsors), []);
+  const desktopRows = useMemo(() => toDesktopRows(pond), [pond]);
   const isDesktop = useIsDesktop();
 
   const sectionStyle: CSSProperties = isDesktop
@@ -199,7 +275,12 @@ export default function Sponsors() {
       };
 
   const pondBgStyle: CSSProperties | undefined = isDesktop
-    ? undefined
+    ? {
+        backgroundImage: `url(${sponsorsTopDesktopBg})`,
+        backgroundSize: "100% 100%",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }
     : {
         backgroundImage: `url("${sponsorsTopMobileBg}")`,
         backgroundSize: "100% 100%",
@@ -213,7 +294,7 @@ export default function Sponsors() {
       style={sectionStyle}
     >
       <style>{`
-        @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+        @media (prefers-reduced-motion: no-preference) {
           @keyframes sponsorPadBob {
             0%, 100% {
               transform: translateY(0px) rotate(0deg);
@@ -257,54 +338,74 @@ export default function Sponsors() {
           className="pointer-events-none absolute right-10 bottom-40 z-10 w-12 rotate-2 select-none md:hidden"
         />
 
-        <ul className="max-md:relative max-md:h-[42rem] max-md:w-full max-md:max-w-[23rem] md:flex md:max-w-[52rem] md:flex-wrap md:items-center md:justify-center md:gap-x-10 md:gap-y-8 md:px-6">
-          {pond.map((sponsor, i) => {
-            const mobileSlot = mobilePondSlots[i % mobilePondSlots.length];
-            const desktopStagger = i % 2 === 1 ? "md:translate-y-5" : "md:translate-y-0";
-
-            return (
-              <li
-                key={sponsor.name}
-                className={`max-md:absolute max-md:-translate-x-1/2 max-md:-translate-y-1/2 flex items-center justify-center ${
-                  padSizeByPriority[sponsor.priority]
-                } ${mobileSlot.className} ${desktopStagger}`}
+        {isDesktop ? (
+          <div className="flex flex-col items-center gap-y-1 px-[2%] pt-28 pb-26">
+            {desktopRows.map((row, rowIndex) => (
+              <ul
+                key={rowIndex}
+                className="flex flex-nowrap items-center justify-center gap-x-10"
               >
-                <a
-                  href={sponsor.careersUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${sponsor.name} careers (opens in a new tab)`}
-                  style={
-                    !isDesktop
-                      ? {
-                          animationDelay: `${-((i * 0.65) % 3.8)}s`,
-                        }
-                      : undefined
-                  }
-                  className={`sponsor-pad-bob group relative flex h-full w-full items-center justify-center rounded-full transition-transform duration-200 hover:scale-105 focus-visible:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hot-pink ${
-                    sponsor.combinedPad ? "" : "p-4"
-                  }`}
-                >
-                  {!sponsor.combinedPad && (
-                    <img
-                      src={lilyPads[sponsor.priority]}
-                      alt=""
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 h-full w-full select-none object-contain"
-                    />
-                  )}
-                  <img
-                    src={sponsor.logo}
-                    alt={sponsor.name}
-                    className={`relative z-10 object-contain ${
-                      sponsor.logoClass ?? logoSizeByPriority[sponsor.priority]
-                    }`}
+                {row.map((sponsor, i) => (
+                  <SponsorPad
+                    key={sponsor.name}
+                    sponsor={sponsor}
+                    positionClass={i % 2 === 1 ? "translate-y-5" : "translate-y-0"}
+                    bobDelaySeconds={-((i * 0.65) % 3.8)}
                   />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+                ))}
+              </ul>
+            ))}
+          </div>
+        ) : (
+          <ul className="max-md:relative max-md:h-[42rem] max-md:w-full max-md:max-w-[23rem] md:flex md:max-w-[52rem] md:flex-wrap md:items-center md:justify-center md:gap-x-10 md:gap-y-8 md:px-6">
+            {pond.map((sponsor, i) => {
+              const mobileSlot = mobilePondSlots[i % mobilePondSlots.length];
+              const desktopStagger = i % 2 === 1 ? "md:translate-y-5" : "md:translate-y-0";
+
+              return (
+                <li
+                  key={sponsor.name}
+                  className={`max-md:absolute max-md:-translate-x-1/2 max-md:-translate-y-1/2 flex items-center justify-center ${
+                    padSizeByPriority[sponsor.priority]
+                  } ${mobileSlot.className} ${desktopStagger}`}
+                >
+                  <a
+                    href={sponsor.careersUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${sponsor.name} careers (opens in a new tab)`}
+                    style={
+                      !isDesktop
+                        ? {
+                            animationDelay: `${-((i * 0.65) % 3.8)}s`,
+                          }
+                        : undefined
+                    }
+                    className={`sponsor-pad-bob group relative flex h-full w-full items-center justify-center rounded-full transition-transform duration-200 hover:scale-105 focus-visible:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hot-pink ${
+                      sponsor.combinedPad ? "" : "p-4"
+                    }`}
+                  >
+                    {!sponsor.combinedPad && (
+                      <img
+                        src={lilyPads[sponsor.priority]}
+                        alt=""
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 h-full w-full select-none object-contain"
+                      />
+                    )}
+                    <img
+                      src={sponsor.logo}
+                      alt={sponsor.name}
+                      className={`relative z-10 object-contain ${
+                        sponsor.logoClass ?? logoSizeByPriority[sponsor.priority]
+                      }`}
+                    />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
     </section>
   );
